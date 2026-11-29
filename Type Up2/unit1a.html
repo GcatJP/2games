@@ -1195,9 +1195,7 @@
       const dFinger = document.getElementById("dFinger");
       const FINGER_INPUT = "translate(150px, 104px)";
       const FINGER_CHECK = "translate(106px, 146px)";
-      const reduceMotion =
-        window.matchMedia &&
-        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const reduceMotion = false; // always play the demo (iPhone "Reduce Motion" would skip it)
       let demoToken = 0;
       const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 

@@ -688,7 +688,7 @@ p.jp {
   font-weight: 900;
   font-size: clamp(2rem, 9vw, 3rem);
   color: #fff566;
-  -webkit-text-stroke: 2px #d4380d;
+  -webkit-text-stroke: 1px #d4380d;
   text-shadow: 0 4px 0 #d4380d;
   pointer-events: none;
   z-index: 5;
@@ -761,7 +761,7 @@ p.jp {
   font-weight: 900;
   font-size: clamp(2rem, 11vw, 3.4rem);
   color: #fff566;
-  -webkit-text-stroke: 2px #d4380d;
+  -webkit-text-stroke: 1px #d4380d;
   text-shadow: 0 5px 0 #d4380d;
   text-align: center;
   line-height: 1.1;
@@ -977,7 +977,7 @@ p.jp {
   text-align: center;
   font-size: clamp(1.8rem, 8vw, 2.6rem);
   color: #fff566;
-  -webkit-text-stroke: 2px var(--heading);
+  -webkit-text-stroke: 1px var(--heading);
   text-shadow: 0 4px 0 #b85c00;
   margin-bottom: 4px;
 }
@@ -1027,4 +1027,183 @@ p.jp {
 }
 @keyframes confettiFall {
   to { transform: translateY(110vh) rotate(540deg); }
+}
+
+/* ============================================================
+   extra pieces used by individual units
+   ============================================================ */
+/* the plural "s" is shown in red, like the textbook */
+.red-s {
+  color: var(--wrong);
+  font-family: var(--font-chalk);
+  font-weight: 700;
+}
+/* face / mark emoji in questions (😋 🤢 ✅ ❌) */
+.mood {
+  font-size: 1.4em;
+  vertical-align: middle;
+}
+.badge {
+  display: inline-block;
+  background: var(--heading);
+  color: #fff;
+  font-family: var(--font-chalk);
+  font-size: 0.9rem;
+  padding: 4px 14px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+/* 1 tiger / 2 tigers rows */
+.plural-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 10px;
+  margin: 14px 0 22px;
+}
+.plural-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.plural-pill {
+  flex: 1;
+  font-family: var(--font-chalk);
+  font-weight: 700;
+  color: #333;
+  background: #fff;
+  border: 3px solid #333;
+  border-radius: 12px;
+  padding: 8px 6px;
+  text-align: center;
+  font-size: clamp(0.95rem, 4vw, 1.1rem);
+}
+.plural-row:active .plural-pill {
+  background: #fff9db;
+}
+
+/* card grids with a fixed number of columns */
+.vocab-grid.pairs {
+  grid-template-columns: repeat(2, 1fr);
+}
+.vocab-grid.pairs .icon-box {
+  height: 96px;
+}
+.vocab-grid.three {
+  grid-template-columns: repeat(3, 1fr);
+}
+.vocab-grid.three .icon-box {
+  height: 96px;
+}
+
+/* phrase / time cards */
+.phrase-list {
+  display: grid;
+  gap: 10px;
+  margin: 8px 0 22px;
+}
+.phrase-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 3px solid #333;
+  border-radius: 14px;
+  background: #fff;
+  padding: 10px 14px;
+  cursor: pointer;
+  position: relative;
+}
+.phrase-card:active {
+  background: #fff9db;
+}
+.phrase-card.got {
+  border-color: #7b3fe4;
+  box-shadow: 0 0 0 3px #d9c4ff;
+}
+.phrase-card .star {
+  top: 6px;
+  right: 10px;
+}
+.phrase-emoji {
+  font-size: 2rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.phrase-emoji img {
+  width: 2.4rem;
+  height: 2.4rem;
+  object-fit: contain;
+}
+.phrase-en {
+  font-family: var(--font-chalk);
+  font-weight: 700;
+  color: #333;
+  font-size: clamp(1rem, 4.3vw, 1.2rem);
+  padding-right: 22px;
+}
+.phrase-jp {
+  font-size: 0.85rem;
+  color: #777;
+  margin-top: 2px;
+}
+
+/* word tiles (days / months) */
+.letter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(108px, 1fr));
+  gap: 12px;
+  margin: 16px 0 22px;
+}
+.letter-card {
+  border: 3px solid #333;
+  border-radius: 14px;
+  overflow: hidden;
+  text-align: center;
+  background: #fff;
+  cursor: pointer;
+}
+.letter-card:active {
+  background: #fff9db;
+}
+.letter-big {
+  font-family: var(--font-chalk);
+  font-weight: 700;
+  font-size: 2.3rem;
+  line-height: 1.1;
+  color: #333;
+  padding: 10px 0 8px;
+  background: #f4f8ee;
+}
+.letter-big.word-tile {
+  font-size: clamp(0.85rem, 4vw, 1.05rem);
+  padding: 16px 4px;
+}
+
+/* several pictures in the quiz box (counting questions) */
+.quiz-icon.multi {
+  width: fit-content;
+  min-width: 140px;
+  max-width: 100%;
+  height: auto;
+  min-height: 110px;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+}
+.quiz-icon.multi img,
+.quiz-icon.multi .cat-emoji {
+  height: clamp(40px, 11vw, 56px);
+  width: auto;
+  max-height: none;
+  font-size: clamp(1.8rem, 9vw, 2.6rem);
+}
+.quiz-icon.multi .color-swatch {
+  width: clamp(32px, 9vw, 44px);
+  height: clamp(32px, 9vw, 44px);
+}
+
+/* Japanese answers */
+.opt-btn.jp-opt {
+  font-family: var(--font-jp);
+  font-size: clamp(0.9rem, 3.8vw, 1.05rem);
 }

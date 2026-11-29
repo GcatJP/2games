@@ -1040,9 +1040,7 @@
       const F_VOICE = "translate(116px, 26px)";
       const F_LEFT = "translate(33px, 100px)";
       const F_MID = "translate(116px, 100px)";
-      const reduceMotion =
-        window.matchMedia &&
-        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const reduceMotion = false; // always play the demo (iPhone "Reduce Motion" would skip it)
       let demoToken = 0;
       const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
