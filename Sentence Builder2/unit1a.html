@@ -420,6 +420,595 @@
           margin-top: clamp(60px, 14vw, 110px);
         }
       }
+
+      /* ---- help button (in top bar) ---- */
+      .help-pill {
+        flex-shrink: 0;
+        width: 36px;
+        height: 36px;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--sun);
+        border: 3px solid var(--chip-border);
+        border-radius: 50%;
+        font-size: 1rem;
+        line-height: 1;
+        cursor: pointer;
+        box-shadow: 0 3px 0 #c9a21f;
+      }
+      .help-pill:active {
+        transform: translateY(2px);
+        box-shadow: none;
+      }
+
+      /* ---- instructions overlay ---- */
+      .help-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(11, 61, 58, 0.72);
+        align-items: center;
+        justify-content: center;
+        z-index: 80;
+        padding: 20px;
+      }
+      .help-overlay.show {
+        display: flex;
+      }
+      @media screen and (orientation: landscape) and (max-height: 450px) {
+        .help-overlay {
+          display: none !important;
+        }
+      }
+      .help-card {
+        background: var(--white);
+        border: 4px solid var(--sun);
+        border-radius: 24px;
+        box-shadow: 0 10px 0 rgba(0, 0, 0, 0.15);
+        width: 100%;
+        max-width: 400px;
+        max-height: calc(100dvh - 40px);
+        overflow-y: auto;
+        padding: clamp(14px, 4vw, 24px);
+        font-family:
+          "Hiragino Maru Gothic ProN", "Hiragino Kaku Gothic ProN",
+          "BIZ UDPGothic", "Meiryo", sans-serif;
+        color: var(--ocean-deep);
+      }
+      .help-title {
+        font-family:
+          "Chalkboard SE", "Comic Sans MS", "Segoe Print",
+          "Hiragino Maru Gothic ProN", sans-serif;
+        text-align: center;
+        color: var(--coral);
+        -webkit-text-stroke: 1px var(--ocean-deep);
+        font-size: clamp(24px, 7vw, 32px);
+        line-height: 1.2;
+      }
+      .help-sub {
+        text-align: center;
+        font-weight: bold;
+        font-size: clamp(11px, 3vw, 13px);
+        color: #2e7d32;
+        margin-bottom: 8px;
+      }
+
+      /* looping demo (9 seconds): tap letters into order, then Check */
+      .demo {
+        position: relative;
+        width: 240px;
+        max-width: 100%;
+        height: 160px;
+        margin: 0 auto 10px;
+      }
+      .d-zone {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 48px;
+        border: 3px dashed #cfd8dc;
+        border-radius: 14px;
+        background: #fbfbf4;
+        animation: dZone 9s ease-in-out infinite;
+      }
+      .d-ph {
+        position: absolute;
+        left: 14px;
+        top: 14px;
+        font-size: 13px;
+        font-style: italic;
+        color: #b7bfc2;
+        animation: dPh 9s ease-in-out infinite;
+      }
+      .d-chip {
+        position: absolute;
+        top: 70px;
+        width: 42px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--chip-bg);
+        color: var(--chip-text);
+        border: 3px solid var(--chip-border);
+        border-radius: 12px;
+        font-family: "Chalkboard SE", "Comic Sans MS", sans-serif;
+        font-weight: bold;
+        font-size: 18px;
+      }
+      .d-chip.a {
+        left: 68px;
+        animation: dA 9s ease-in-out infinite;
+      }
+      .d-chip.b {
+        left: 168px;
+        animation: dB 9s ease-in-out infinite;
+      }
+      .d-chip.c {
+        left: 18px;
+        animation: dC 9s ease-in-out infinite;
+      }
+      .d-chip.d {
+        left: 118px;
+        animation: dD 9s ease-in-out infinite;
+      }
+      .d-check {
+        position: absolute;
+        left: 70px;
+        top: 124px;
+        width: 100px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--orange-btn);
+        box-shadow: 0 3px 0 var(--orange-dark);
+        border-radius: 12px;
+        color: var(--white);
+        font-family: "Chalkboard SE", "Comic Sans MS", sans-serif;
+        font-weight: bold;
+        font-size: 14px;
+        animation: dCheck 9s ease-in-out infinite;
+      }
+      .d-fb {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 76px;
+        text-align: center;
+        font-family: "Chalkboard SE", "Comic Sans MS", sans-serif;
+        font-weight: bold;
+        font-size: 18px;
+        color: var(--good);
+        opacity: 0;
+        animation: dFb 9s ease-in-out infinite;
+      }
+      .d-finger {
+        position: absolute;
+        left: 0;
+        top: 0;
+        font-size: 30px;
+        line-height: 1;
+        opacity: 0;
+        z-index: 5;
+        animation: dFinger 9s ease-in-out infinite;
+      }
+      .d-spark {
+        position: absolute;
+        font-size: 20px;
+        opacity: 0;
+        animation: dSpark 9s ease-out infinite;
+      }
+      .d-spark.s1 {
+        right: -6px;
+        top: -8px;
+      }
+      .d-spark.s2 {
+        left: -6px;
+        top: 30px;
+        animation-delay: 0.08s;
+      }
+
+      @keyframes dA {
+        0% {
+          transform: translate(0, 0) scale(1);
+          opacity: 1;
+        }
+        8% {
+          transform: translate(0, 0) scale(1.1);
+          opacity: 1;
+        }
+        18% {
+          transform: translate(-50px, -64px) scale(1.1);
+          opacity: 1;
+        }
+        19.5% {
+          transform: translate(-50px, -64px) scale(1);
+          opacity: 1;
+        }
+        94% {
+          transform: translate(-50px, -64px) scale(1);
+          opacity: 1;
+        }
+        95% {
+          transform: translate(-50px, -64px) scale(1);
+          opacity: 0;
+        }
+        96% {
+          transform: translate(0, 0) scale(1);
+          opacity: 0;
+        }
+        100% {
+          transform: translate(0, 0) scale(1);
+          opacity: 1;
+        }
+      }
+      @keyframes dB {
+        0% {
+          transform: translate(0, 0) scale(1);
+          opacity: 1;
+        }
+        24% {
+          transform: translate(0, 0) scale(1.1);
+          opacity: 1;
+        }
+        34% {
+          transform: translate(-100px, -64px) scale(1.1);
+          opacity: 1;
+        }
+        35.5% {
+          transform: translate(-100px, -64px) scale(1);
+          opacity: 1;
+        }
+        94% {
+          transform: translate(-100px, -64px) scale(1);
+          opacity: 1;
+        }
+        95% {
+          transform: translate(-100px, -64px) scale(1);
+          opacity: 0;
+        }
+        96% {
+          transform: translate(0, 0) scale(1);
+          opacity: 0;
+        }
+        100% {
+          transform: translate(0, 0) scale(1);
+          opacity: 1;
+        }
+      }
+      @keyframes dC {
+        0% {
+          transform: translate(0, 0) scale(1);
+          opacity: 1;
+        }
+        40% {
+          transform: translate(0, 0) scale(1.1);
+          opacity: 1;
+        }
+        50% {
+          transform: translate(100px, -64px) scale(1.1);
+          opacity: 1;
+        }
+        51.5% {
+          transform: translate(100px, -64px) scale(1);
+          opacity: 1;
+        }
+        94% {
+          transform: translate(100px, -64px) scale(1);
+          opacity: 1;
+        }
+        95% {
+          transform: translate(100px, -64px) scale(1);
+          opacity: 0;
+        }
+        96% {
+          transform: translate(0, 0) scale(1);
+          opacity: 0;
+        }
+        100% {
+          transform: translate(0, 0) scale(1);
+          opacity: 1;
+        }
+      }
+      @keyframes dD {
+        0% {
+          transform: translate(0, 0) scale(1);
+          opacity: 1;
+        }
+        56% {
+          transform: translate(0, 0) scale(1.1);
+          opacity: 1;
+        }
+        66% {
+          transform: translate(50px, -64px) scale(1.1);
+          opacity: 1;
+        }
+        67.5% {
+          transform: translate(50px, -64px) scale(1);
+          opacity: 1;
+        }
+        94% {
+          transform: translate(50px, -64px) scale(1);
+          opacity: 1;
+        }
+        95% {
+          transform: translate(50px, -64px) scale(1);
+          opacity: 0;
+        }
+        96% {
+          transform: translate(0, 0) scale(1);
+          opacity: 0;
+        }
+        100% {
+          transform: translate(0, 0) scale(1);
+          opacity: 1;
+        }
+      }
+      @keyframes dFinger {
+        0% {
+          transform: translate(79px, 84px) scale(1);
+          opacity: 0;
+        }
+        5% {
+          transform: translate(79px, 84px) scale(1);
+          opacity: 1;
+        }
+        8% {
+          transform: translate(79px, 84px) scale(0.85);
+        }
+        18% {
+          transform: translate(29px, 20px) scale(0.85);
+        }
+        19.5% {
+          transform: translate(29px, 20px) scale(1);
+        }
+        22% {
+          transform: translate(179px, 84px) scale(1);
+        }
+        24% {
+          transform: translate(179px, 84px) scale(0.85);
+        }
+        34% {
+          transform: translate(79px, 20px) scale(0.85);
+        }
+        35.5% {
+          transform: translate(79px, 20px) scale(1);
+        }
+        38% {
+          transform: translate(29px, 84px) scale(1);
+        }
+        40% {
+          transform: translate(29px, 84px) scale(0.85);
+        }
+        50% {
+          transform: translate(129px, 20px) scale(0.85);
+        }
+        51.5% {
+          transform: translate(129px, 20px) scale(1);
+        }
+        54% {
+          transform: translate(129px, 84px) scale(1);
+        }
+        56% {
+          transform: translate(129px, 84px) scale(0.85);
+        }
+        66% {
+          transform: translate(179px, 20px) scale(0.85);
+        }
+        67.5% {
+          transform: translate(179px, 20px) scale(1);
+        }
+        72% {
+          transform: translate(110px, 132px) scale(1);
+          opacity: 1;
+        }
+        75% {
+          transform: translate(110px, 132px) scale(0.85);
+          opacity: 1;
+        }
+        78% {
+          transform: translate(110px, 132px) scale(1);
+          opacity: 1;
+        }
+        82%,
+        99% {
+          transform: translate(110px, 132px) scale(1);
+          opacity: 0;
+        }
+        100% {
+          transform: translate(79px, 84px) scale(1);
+          opacity: 0;
+        }
+      }
+      @keyframes dZone {
+        0%,
+        76% {
+          border-color: #cfd8dc;
+          background: #fbfbf4;
+        }
+        78%,
+        92% {
+          border-color: var(--good);
+          background: #e9f9f0;
+        }
+        95%,
+        100% {
+          border-color: #cfd8dc;
+          background: #fbfbf4;
+        }
+      }
+      @keyframes dPh {
+        0%,
+        10% {
+          opacity: 1;
+        }
+        14%,
+        94% {
+          opacity: 0;
+        }
+        97%,
+        100% {
+          opacity: 1;
+        }
+      }
+      @keyframes dCheck {
+        0%,
+        72% {
+          transform: translateY(0);
+          box-shadow: 0 3px 0 var(--orange-dark);
+        }
+        75% {
+          transform: translateY(2px);
+          box-shadow: none;
+        }
+        78%,
+        100% {
+          transform: translateY(0);
+          box-shadow: 0 3px 0 var(--orange-dark);
+        }
+      }
+      @keyframes dFb {
+        0%,
+        77% {
+          opacity: 0;
+          transform: scale(0.8);
+        }
+        81%,
+        92% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        95%,
+        100% {
+          opacity: 0;
+          transform: scale(0.8);
+        }
+      }
+      @keyframes dSpark {
+        0%,
+        77% {
+          opacity: 0;
+          transform: scale(0.3) rotate(0deg);
+        }
+        82% {
+          opacity: 1;
+          transform: scale(1.2) rotate(40deg);
+        }
+        92%,
+        100% {
+          opacity: 0;
+          transform: scale(1.6) rotate(120deg);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .d-zone {
+          animation: none;
+          border-color: var(--good);
+          background: #e9f9f0;
+        }
+        .d-ph,
+        .d-finger,
+        .d-spark {
+          animation: none;
+          opacity: 0;
+        }
+        .d-check {
+          animation: none;
+        }
+        .d-fb {
+          animation: none;
+          opacity: 1;
+        }
+        .d-chip {
+          animation: none !important;
+        }
+        .d-chip.a {
+          transform: translate(-50px, -64px);
+        }
+        .d-chip.b {
+          transform: translate(-100px, -64px);
+        }
+        .d-chip.c {
+          transform: translate(100px, -64px);
+        }
+        .d-chip.d {
+          transform: translate(50px, -64px);
+        }
+      }
+
+      /* steps */
+      .steps {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: clamp(7px, 2vw, 10px);
+      }
+      .steps li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: clamp(15px, 4.4vw, 19px);
+        font-weight: bold;
+        line-height: 1.5;
+      }
+      .steps .num {
+        flex-shrink: 0;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: var(--chip-bg);
+        color: var(--chip-text);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Chalkboard SE", "Comic Sans MS", sans-serif;
+        font-size: 17px;
+        border: 2px solid var(--sun);
+      }
+      .steps em {
+        font-style: normal;
+        color: var(--coral);
+      }
+      .tip {
+        margin: clamp(10px, 3vw, 14px) 0;
+        padding: 8px 12px;
+        background: #fff1c4;
+        border: 2px dashed var(--sun);
+        border-radius: 14px;
+        font-weight: bold;
+        font-size: clamp(14px, 4vw, 17px);
+        line-height: 1.5;
+        text-align: center;
+      }
+      .start-btn {
+        display: block;
+        width: 100%;
+        font-size: clamp(18px, 5vw, 22px);
+        padding: 10px 12px;
+        font-family: inherit;
+        font-weight: bold;
+        border: none;
+        border-radius: 14px;
+        cursor: pointer;
+        color: var(--white);
+        background: var(--orange-btn);
+        box-shadow: 0 4px 0 var(--orange-dark);
+      }
+      .start-btn:active {
+        transform: translateY(2px);
+        box-shadow: none;
+      }
+      .end-screen .end-jp {
+        font-family:
+          "Hiragino Maru Gothic ProN", "Hiragino Kaku Gothic ProN",
+          "BIZ UDPGothic", "Meiryo", sans-serif;
+        font-weight: bold;
+        margin-bottom: 6px;
+      }
     </style>
   </head>
 
@@ -427,7 +1016,10 @@
     <img class="cloud" src="../images/cat9.png" alt="" />
     <a class="back-btn" href="unit1.html">←</a>
     <div class="rotate-message">
-      <p>📱 Please rotate to portrait mode 📱</p>
+      <p>
+        📱 Please rotate to portrait mode 📱<br />
+        <span lang="ja">がめんを たてに してね</span>
+      </p>
     </div>
 
     <div class="wrap">
@@ -440,6 +1032,13 @@
         </div>
         <div class="score-pill" id="timerPill">⏱️ 0:00</div>
         <div class="score-pill">⭐ <span id="scoreLabel">0</span> / 10</div>
+        <button
+          class="help-pill"
+          id="helpBtn"
+          aria-label="あそびかた (How to play)"
+        >
+          ❓
+        </button>
       </div>
 
       <!-- GAME CARD -->
@@ -467,6 +1066,7 @@
       <!-- END SCREEN -->
       <div class="card end-screen" id="endScreen">
         <h2>Great Job! 🎉</h2>
+        <p class="end-jp" lang="ja">やったね! ぜんぶ できたよ!</p>
         <div class="big-score" id="finalScore">0 / 10</div>
         <p id="finalTime"></p>
         <p id="finalMsg">You finished the Sentence Builder challenge!</p>
@@ -475,6 +1075,54 @@
             ↺ Play Again
           </button>
         </div>
+      </div>
+    </div>
+
+    <div class="help-overlay" id="helpOverlay">
+      <div class="help-card" lang="ja">
+        <h2 class="help-title">あそびかた 🌴</h2>
+        <p class="help-sub">Sentence Builder</p>
+
+        <div class="demo" aria-hidden="true">
+          <div class="d-zone"></div>
+          <span class="d-ph">ここに ならべる</span>
+          <div class="d-chip a">a</div>
+          <div class="d-chip b">b</div>
+          <div class="d-chip c">c</div>
+          <div class="d-chip d">d</div>
+          <div class="d-fb">✅ Correct!</div>
+          <div class="d-check">✓ Check</div>
+          <span class="d-spark s1">✨</span>
+          <span class="d-spark s2">⭐</span>
+          <div class="d-finger">👆</div>
+        </div>
+
+        <ol class="steps">
+          <li>
+            <b class="num">1</b>
+            <span>下の <em>文字</em>を タップして、上の はこに 入れよう。</span>
+          </li>
+          <li>
+            <b class="num">2</b>
+            <span><em>正しい</em> じゅんに ならべよう。</span>
+          </li>
+          <li>
+            <b class="num">3</b>
+            <span>ぜんぶ ならべたら <em>✓ Check</em> を おそう。</span>
+          </li>
+          <li>
+            <b class="num">4</b>
+            <span>合って いたら ⭐ ゲット! <em>Next →</em> で つぎへ。</span>
+          </li>
+        </ol>
+
+        <p class="tip">
+          💡 ちがったら、もう 一回 ならべよう。<br />
+          ↺ Reset で はじめから できるよ。<br />
+          ⏱️ 時間も はかるよ!
+        </p>
+
+        <button class="start-btn" id="startBtn">はじめる! 🌴</button>
       </div>
     </div>
 
@@ -831,7 +1479,30 @@
         .getElementById("playAgainBtn")
         .addEventListener("click", startGame);
 
-      startGame();
+      // ---------- Instructions ----------
+      const helpOverlay = document.getElementById("helpOverlay");
+      let gameStarted = false;
+      let helpOpenedAt = 0;
+
+      function showHelp() {
+        helpOpenedAt = Date.now();
+        helpOverlay.classList.add("show");
+      }
+      function hideHelp() {
+        helpOverlay.classList.remove("show");
+        if (audioCtx.state !== "running") audioCtx.resume(); // unlock sound on iPhone/iPad
+        if (!gameStarted) {
+          gameStarted = true;
+          startGame(); // the timer starts when the student taps Start
+        } else if (timerInterval && helpOpenedAt) {
+          startTime += Date.now() - helpOpenedAt; // pause the timer while reading
+        }
+        helpOpenedAt = 0;
+      }
+      document.getElementById("helpBtn").addEventListener("click", showHelp);
+      document.getElementById("startBtn").addEventListener("click", hideHelp);
+
+      showHelp();
     </script>
   </body>
 </html>

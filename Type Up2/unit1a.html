@@ -498,11 +498,257 @@
         transform: translateY(3px);
         box-shadow: none;
       }
+
+      /* ---- help button (header) ---- */
+      .help-btn {
+        background: var(--sun);
+        color: var(--ink);
+        box-shadow: 0 3px 0 #c9a21f;
+        padding: 4px 11px;
+      }
+
+      /* ---- instructions card ---- */
+      .help-card {
+        background: var(--white);
+        border: 4px solid var(--sun);
+        border-radius: 24px;
+        box-shadow: 0 10px 0 rgba(0, 0, 0, 0.15);
+        width: 100%;
+        max-width: 400px;
+        max-height: calc(100dvh - 40px);
+        overflow-y: auto;
+        padding: clamp(14px, 4vw, 24px);
+        font-family:
+          "Hiragino Maru Gothic ProN", "Hiragino Kaku Gothic ProN",
+          "BIZ UDPGothic", "Meiryo", sans-serif;
+        color: var(--ink);
+      }
+      .help-title {
+        font-family:
+          "Chalkboard SE", "Comic Sans MS", "Segoe Print",
+          "Hiragino Maru Gothic ProN", sans-serif;
+        text-align: center;
+        color: var(--coral);
+        -webkit-text-stroke: 1px var(--ocean-deep);
+        font-size: clamp(24px, 7vw, 32px);
+        line-height: 1.2;
+      }
+      .help-sub {
+        text-align: center;
+        font-weight: bold;
+        font-size: clamp(11px, 3vw, 13px);
+        color: #1c9406;
+        margin-bottom: 8px;
+      }
+
+      /* demo: type the answer, press Check (looped by JS) */
+      .demo {
+        position: relative;
+        width: 240px;
+        max-width: 100%;
+        height: 196px;
+        margin: 0 auto 10px;
+      }
+      .d-pic {
+        position: absolute;
+        left: 82px;
+        top: 0;
+        width: 76px;
+        height: 76px;
+        padding: 5px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--white);
+        border: 3px solid #1c9406;
+        border-radius: 14px;
+        box-shadow: 0 4px 0 rgba(0, 0, 0, 0.12);
+        transition:
+          border-color 0.25s,
+          box-shadow 0.25s;
+      }
+      .d-pic img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+      }
+      .d-pic.ok {
+        border-color: #5fd66a;
+        box-shadow:
+          0 0 14px 5px rgba(95, 214, 106, 0.8),
+          0 4px 0 rgba(0, 0, 0, 0.12);
+      }
+      .d-input {
+        position: absolute;
+        left: 0;
+        top: 88px;
+        width: 198px;
+        height: 38px;
+        padding: 0 10px;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+        white-space: nowrap;
+        background: var(--white);
+        border: 3px solid #12600a;
+        border-radius: 12px;
+        font-family: "Chalkboard SE", "Comic Sans MS", sans-serif;
+        font-weight: bold;
+        font-size: 22px;
+        color: var(--ocean-deep);
+        transition: border-color 0.25s;
+      }
+      .d-input.ok {
+        border-color: #5fd66a;
+      }
+      .d-caret {
+        display: inline-block;
+        width: 2px;
+        height: 1.1em;
+        margin-left: 2px;
+        background: var(--coral);
+        animation: caretBlink 1s steps(1) infinite;
+      }
+      @keyframes caretBlink {
+        50% {
+          opacity: 0;
+        }
+      }
+      .demo .speak-btn {
+        position: absolute;
+        left: 204px;
+        top: 89px;
+        width: 36px;
+        height: 36px;
+        font-size: 18px;
+      }
+      .d-check {
+        position: absolute;
+        left: 70px;
+        top: 134px;
+        width: 100px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--ocean-deep);
+        color: var(--white);
+        border-radius: 12px;
+        box-shadow: 0 3px 0 #073533;
+        font-weight: bold;
+        font-size: 14px;
+        transition: transform 0.1s;
+      }
+      .d-check.press {
+        transform: translateY(2px);
+        box-shadow: none;
+      }
+      .d-fb {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 172px;
+        text-align: center;
+        font-family: "Chalkboard SE", "Comic Sans MS", sans-serif;
+        font-weight: bold;
+        font-size: 17px;
+        color: #1d7a2c;
+        opacity: 0;
+        transform: scale(0.8);
+        transition:
+          opacity 0.25s,
+          transform 0.25s;
+      }
+      .d-fb.on {
+        opacity: 1;
+        transform: scale(1);
+      }
+      .d-finger {
+        position: absolute;
+        left: 0;
+        top: 0;
+        z-index: 5;
+        font-size: 30px;
+        line-height: 1;
+        opacity: 0;
+        pointer-events: none;
+        transform: translate(150px, 104px);
+        transition:
+          transform 0.6s ease,
+          opacity 0.3s;
+      }
+      .d-finger span {
+        display: block;
+        transition: transform 0.15s;
+      }
+      .d-finger.tap span {
+        transform: scale(0.82);
+      }
+
+      /* steps */
+      .steps {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: clamp(7px, 2vw, 10px);
+      }
+      .steps li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: clamp(15px, 4.4vw, 19px);
+        font-weight: bold;
+        line-height: 1.5;
+      }
+      .steps .num {
+        flex-shrink: 0;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: #1c9406;
+        color: var(--sun);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Chalkboard SE", "Comic Sans MS", sans-serif;
+        font-size: 17px;
+        border: 2px solid var(--sun);
+      }
+      .steps em {
+        font-style: normal;
+        color: var(--coral);
+      }
+      .tip {
+        margin: clamp(10px, 3vw, 14px) 0;
+        padding: 8px 12px;
+        background: #fff1c4;
+        border: 2px dashed var(--sun);
+        border-radius: 14px;
+        font-weight: bold;
+        font-size: clamp(13px, 3.7vw, 16px);
+        line-height: 1.5;
+        text-align: center;
+      }
+      .start-btn {
+        display: block;
+        width: 100%;
+        font-size: clamp(18px, 5vw, 22px);
+        padding: 10px 12px;
+      }
+      .win-card .win-jp {
+        font-family:
+          "Hiragino Maru Gothic ProN", "Hiragino Kaku Gothic ProN",
+          "BIZ UDPGothic", "Meiryo", sans-serif;
+        margin-bottom: 6px;
+      }
     </style>
   </head>
   <body>
     <div class="rotate-msg">
-      <p>🔄 Please rotate your device to portrait mode!</p>
+      <p>
+        🔄 Please rotate your device to portrait mode!<br />
+        <span lang="ja">がめんを たてに してね</span>
+      </p>
     </div>
     <div class="sun"></div>
     <div class="cloud cloud1"></div>
@@ -512,6 +758,13 @@
       <div class="header">
         <a class="reset-btn" href="unit1.html">⬅️ Back</a>
         <h1>Unit 1</h1>
+        <button
+          class="reset-btn help-btn"
+          id="helpBtn"
+          aria-label="あそびかた (How to play)"
+        >
+          ❓
+        </button>
         <button class="reset-btn" id="resetBtn">Play Again 🦜</button>
       </div>
 
@@ -546,22 +799,57 @@
     </div>
 
     <div class="overlay show" id="introOverlay">
-      <div class="win-card intro-card">
-        <div class="example-label">Example</div>
-        <img id="introImg" src="../images/a.png" alt="" />
-        <div class="example-question-row">
-          <div class="example-question" id="introQuestion">a</div>
+      <div class="help-card" lang="ja">
+        <h2 class="help-title">あそびかた 🌴</h2>
+        <p class="help-sub">Type-Up!</p>
+
+        <div class="demo">
+          <div class="d-pic" id="dPic" aria-hidden="true">
+            <img id="introImg" src="../images/a.png" alt="" />
+          </div>
+          <div class="d-input" id="dInput" aria-hidden="true">
+            <span id="dText"></span><i class="d-caret"></i>
+          </div>
           <button
             class="speak-btn"
             id="speakBtn"
-            aria-label="Hear the letter"
+            aria-label="Hear the example"
             type="button"
           >
             🔊
           </button>
+          <div class="d-check" id="dCheck" aria-hidden="true">Check ✔️</div>
+          <div class="d-fb" id="dFb" aria-hidden="true">🎉 That's right!</div>
+          <div class="d-finger" id="dFinger" aria-hidden="true">
+            <span>👆</span>
+          </div>
         </div>
-        <p>Type the matching letter for each picture!</p>
-        <button class="ok-btn" id="introOkBtn">OK</button>
+
+        <ol class="steps">
+          <li>
+            <b class="num">1</b>
+            <span><em>絵</em>を 見よう。</span>
+          </li>
+          <li>
+            <b class="num">2</b>
+            <span>絵に 合う <em>文字</em>を タイプしよう。</span>
+          </li>
+          <li>
+            <b class="num">3</b>
+            <span><em>Check ✔️</em> を おそう。</span>
+          </li>
+          <li>
+            <b class="num">4</b>
+            <span>合って いたら つぎの 絵へ!</span>
+          </li>
+        </ol>
+
+        <p class="tip">
+          💡 ちがったら 赤い ところを 見よう。<br />
+          🔊 を おすと れいの 音が 聞こえるよ。
+        </p>
+
+        <button class="ok-btn start-btn" id="introOkBtn">はじめる! 🌴</button>
       </div>
     </div>
 
@@ -569,6 +857,7 @@
       <div class="win-card">
         <div class="win-emojis">🏆 Great! 🏆</div>
         <h2>You finished all the questions!</h2>
+        <p class="win-jp" lang="ja">やったね! ぜんぶ できたよ!</p>
         <p id="winStats">Adventure Island</p>
         <button class="reset-btn" id="playAgainBtn">Play Again 🌴</button>
       </div>
@@ -653,7 +942,6 @@
       // section and the first question in the game will update automatically.
       const EXAMPLE_SENTENCE = QUESTIONS[0].answer;
       document.getElementById("introImg").src = QUESTIONS[0].img;
-      document.getElementById("introQuestion").textContent = EXAMPLE_SENTENCE;
 
       /* ---- text-to-speech (computer voice) for the example sentence ---- */
       const speakBtn = document.getElementById("speakBtn");
@@ -881,14 +1169,123 @@
       document
         .getElementById("playAgainBtn")
         .addEventListener("click", newGame);
+      let introSeen = false;
       document.getElementById("introOkBtn").addEventListener("click", () => {
         if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        stopDemo();
         document.getElementById("introOverlay").classList.remove("show");
-        newGame();
+        if (!introSeen) {
+          introSeen = true;
+          newGame(); // first time: start the game
+        } else {
+          answerInput.focus(); // reopened with the ❓ button: keep playing
+        }
       });
 
       gameQuestions = [QUESTIONS[0], ...shuffle(QUESTIONS.slice(1))];
       loadQuestion();
+
+      /* ---- instructions demo: types the example answer, then presses Check ---- */
+      const introOverlay = document.getElementById("introOverlay");
+      const dText = document.getElementById("dText");
+      const dInput = document.getElementById("dInput");
+      const dPic = document.getElementById("dPic");
+      const dCheck = document.getElementById("dCheck");
+      const dFb = document.getElementById("dFb");
+      const dFinger = document.getElementById("dFinger");
+      const FINGER_INPUT = "translate(150px, 104px)";
+      const FINGER_CHECK = "translate(106px, 146px)";
+      const reduceMotion =
+        window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let demoToken = 0;
+      const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+      function demoReset() {
+        dText.textContent = "";
+        dInput.classList.remove("ok");
+        dPic.classList.remove("ok");
+        dFb.classList.remove("on");
+        dCheck.classList.remove("press");
+        dFinger.classList.remove("tap");
+        dFinger.style.transition = "none";
+        dFinger.style.opacity = 0;
+        dFinger.style.transform = FINGER_INPUT;
+        void dFinger.offsetWidth; // apply the reset before animating again
+        dFinger.style.transition = "";
+      }
+
+      function demoFinish() {
+        dText.textContent = EXAMPLE_SENTENCE;
+        dInput.classList.add("ok");
+        dPic.classList.add("ok");
+        dFb.classList.add("on");
+      }
+
+      function stopDemo() {
+        demoToken++;
+      }
+
+      async function runDemo() {
+        const token = ++demoToken;
+        const alive = () => token === demoToken;
+        const word = EXAMPLE_SENTENCE;
+        // shrink the text a little for longer answers so it fits the box
+        dInput.style.fontSize =
+          Math.max(12, Math.min(22, 190 / (word.length * 0.55))) + "px";
+
+        if (reduceMotion) {
+          demoFinish();
+          return;
+        }
+        const gap = Math.min(320, Math.max(70, 2000 / word.length));
+
+        while (alive()) {
+          demoReset();
+          await sleep(700);
+          if (!alive()) return;
+
+          // 1. tap the box
+          dFinger.style.opacity = 1;
+          await sleep(400);
+          dFinger.classList.add("tap");
+          await sleep(200);
+          dFinger.classList.remove("tap");
+          if (!alive()) return;
+
+          // 2. type the answer, one letter at a time
+          for (let i = 1; i <= word.length; i++) {
+            dText.textContent = word.slice(0, i);
+            await sleep(gap);
+            if (!alive()) return;
+          }
+          await sleep(500);
+
+          // 3. press Check
+          dFinger.style.transform = FINGER_CHECK;
+          await sleep(800);
+          if (!alive()) return;
+          dFinger.classList.add("tap");
+          dCheck.classList.add("press");
+          await sleep(200);
+          dFinger.classList.remove("tap");
+          dCheck.classList.remove("press");
+
+          // 4. correct!
+          dInput.classList.add("ok");
+          dPic.classList.add("ok");
+          dFb.classList.add("on");
+          dFinger.style.opacity = 0;
+          await sleep(2600);
+          if (!alive()) return;
+        }
+      }
+
+      document.getElementById("helpBtn").addEventListener("click", () => {
+        introOverlay.classList.add("show");
+        runDemo();
+      });
+      runDemo();
     </script>
   </body>
 </html>

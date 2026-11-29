@@ -1127,7 +1127,7 @@
       /* ---------------- settings & data ---------------- */
       const IMG_PATH = "../images/";
       const HITS_PER_ROUND = 8;
-      const MAX_HEARTS = 3;
+      const MAX_HEARTS = 5;
       const TOTAL_ROUNDS = 3;
       const REQUIRE_ALL_TAPS = true; // study page: must tap every card before the battle button unlocks
 
@@ -1181,7 +1181,7 @@
         return `<div style="width:65%;height:65%;border-radius:50%;background:${hex};border:3px solid #333;"></div>`;
       }
       function monSrc(n) {
-        return `${IMG_PATH}mon${n}.png`;
+        return `${IMG_PATH}1mon${n}.png`;
       }
       function monImgTag(n, id) {
         return `<img ${id ? `id="${id}"` : ""} src="${monSrc(n)}" alt="monster" onerror="this.outerHTML='<div style=&quot;font-size:7rem&quot;>👾</div>'" />`;
@@ -1574,7 +1574,7 @@
         };
       }
       /* ---------------- 2. study screen ---------------- */
-      const TOTAL_GEMS = ITEMS.length + 1; // 10 colour cards + 1 spell box
+      const TOTAL_GEMS = ITEMS.length; // 10 colour cards
 
       function renderStudy() {
         const vocabCards = ITEMS.map(
@@ -1629,7 +1629,7 @@
         const battleBtn = document.getElementById("battleBtn");
 
         function updateGems() {
-          const n = studied.size;
+          const n = ITEMS.filter((item) => studied.has(item.en)).length;
           document.getElementById("gemCounter").textContent =
             `💎 ${n} / ${TOTAL_GEMS}`;
           document.getElementById("gemFill").style.width =

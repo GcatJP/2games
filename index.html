@@ -317,10 +317,108 @@
           bottom: 30px;
         }
       }
+
+      /* ---- first-load notice ---- */
+      .notice-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        background: rgba(11, 61, 58, 0.72);
+      }
+      .notice-overlay.show {
+        display: flex;
+      }
+      .notice-card {
+        width: 100%;
+        max-width: 360px;
+        padding: clamp(20px, 6vw, 32px);
+        text-align: center;
+        background: #fffdf8;
+        border: 4px solid #ffd23f;
+        border-radius: 24px;
+        box-shadow: 0 10px 0 rgba(0, 0, 0, 0.15);
+        color: #0b3d3a;
+        font-family:
+          "Hiragino Maru Gothic ProN", "Hiragino Kaku Gothic ProN",
+          "BIZ UDPGothic", "Meiryo", sans-serif;
+      }
+      .notice-bell {
+        font-size: 56px;
+        line-height: 1;
+        margin-bottom: 10px;
+        transform-origin: 50% 10%;
+        animation: bellRing 1.8s ease-in-out infinite;
+      }
+      @keyframes bellRing {
+        0%,
+        45%,
+        100% {
+          transform: rotate(0);
+        }
+        5% {
+          transform: rotate(-15deg);
+        }
+        15% {
+          transform: rotate(15deg);
+        }
+        25% {
+          transform: rotate(-10deg);
+        }
+        35% {
+          transform: rotate(10deg);
+        }
+      }
+      .notice-main {
+        font-size: clamp(20px, 6vw, 26px);
+        font-weight: bold;
+        line-height: 1.5;
+        margin-bottom: 6px;
+      }
+      .notice-sub {
+        font-size: clamp(15px, 4.2vw, 18px);
+        font-weight: bold;
+        line-height: 1.5;
+        color: #0e6e6e;
+        margin-bottom: 20px;
+      }
+      .notice-ok {
+        font-family: var(--font-chalk);
+        font-weight: bold;
+        font-size: 22px;
+        color: #fffdf8;
+        background: #1c9406;
+        border: none;
+        border-radius: 999px;
+        padding: 10px 44px;
+        cursor: pointer;
+        box-shadow: 0 4px 0 #12600a;
+      }
+      .notice-ok:active {
+        transform: translateY(3px);
+        box-shadow: none;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .notice-bell {
+          animation: none;
+        }
+      }
     </style>
   </head>
 
   <body>
+    <div class="notice-overlay" id="noticeOverlay" lang="ja">
+      <div class="notice-card">
+        <div class="notice-bell">🔔</div>
+        <p class="notice-main">マナーモードを オフに してね。</p>
+        <p class="notice-sub">音楽と 声を ぜんぶ 聞く ために。</p>
+        <button class="notice-ok" id="noticeOk" type="button">OK</button>
+      </div>
+    </div>
+
     <h1>Adventure Island 2</h1>
 
     <div class="grid-wrapper">
@@ -350,6 +448,25 @@
         </a>
       </div>
     </div>
+
+    <script>
+      (function () {
+        const overlay = document.getElementById("noticeOverlay");
+        let seen = false;
+        try {
+          seen = sessionStorage.getItem("noticeSeen") === "1";
+        } catch (e) {}
+        if (!seen) overlay.classList.add("show");
+        document
+          .getElementById("noticeOk")
+          .addEventListener("click", function () {
+            overlay.classList.remove("show");
+            try {
+              sessionStorage.setItem("noticeSeen", "1");
+            } catch (e) {}
+          });
+      })();
+    </script>
   </body>
   <div class="credit">Created by Graeme Cattermole</div>
 </html>

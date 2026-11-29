@@ -369,11 +369,344 @@
         font-size: 32px;
         margin-bottom: 8px;
       }
+
+      /* ---- help button (header) ---- */
+      .help-btn {
+        background: var(--sun);
+        color: var(--ink);
+        box-shadow: 0 3px 0 #c9a21f;
+        padding: 4px 11px;
+      }
+
+      /* ---- instructions card ---- */
+      .help-card {
+        background: var(--white);
+        border: 4px solid var(--sun);
+        border-radius: 24px;
+        box-shadow: 0 10px 0 rgba(0, 0, 0, 0.15);
+        width: 100%;
+        max-width: 400px;
+        max-height: calc(100dvh - 40px);
+        overflow-y: auto;
+        padding: clamp(14px, 4vw, 24px);
+        font-family:
+          "Hiragino Maru Gothic ProN", "Hiragino Kaku Gothic ProN",
+          "BIZ UDPGothic", "Meiryo", sans-serif;
+        color: var(--ink);
+      }
+      .help-title {
+        font-family:
+          "Chalkboard SE", "Comic Sans MS", "Segoe Print",
+          "Hiragino Maru Gothic ProN", sans-serif;
+        text-align: center;
+        color: var(--coral);
+        -webkit-text-stroke: 1px var(--ocean-deep);
+        font-size: clamp(24px, 7vw, 32px);
+        line-height: 1.2;
+      }
+      .help-sub {
+        text-align: center;
+        font-weight: bold;
+        font-size: clamp(11px, 3vw, 13px);
+        color: var(--ocean);
+        margin-bottom: 8px;
+      }
+
+      /* looping drag-and-drop demo (7 seconds) */
+      .demo {
+        position: relative;
+        width: 100%;
+        max-width: 220px;
+        height: 160px;
+        margin: 0 auto 10px;
+      }
+      .demo-slot {
+        position: absolute;
+        top: 0;
+        left: calc(50% - 46px);
+        width: 92px;
+        height: 100px;
+        background: var(--white);
+        border: 2.5px solid var(--sun);
+        border-radius: 12px;
+        box-shadow: 0 3px 0 rgba(0, 0, 0, 0.1);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 5px 5px 4px;
+        animation: demoSlot 7s ease-in-out infinite;
+      }
+      .demo-slot img {
+        flex: 1;
+        min-height: 0;
+        max-width: 100%;
+        object-fit: contain;
+      }
+      .demo-label {
+        height: 28px;
+        width: 100%;
+        border-top: 2px dashed var(--sun);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Chalkboard SE", "Comic Sans MS", sans-serif;
+        font-weight: bold;
+        font-size: 19px;
+        color: var(--ocean-deep);
+        opacity: 0;
+        animation: demoLabel 7s ease-in-out infinite;
+      }
+      .demo-drag {
+        position: absolute;
+        top: 122px;
+        left: calc(50% - 46px);
+        width: 92px;
+        height: 38px;
+        animation: demoDrag 7s ease-in-out infinite;
+      }
+      .demo-chip {
+        width: 100%;
+        height: 100%;
+        border-radius: 10px;
+        border: 2.5px solid orange;
+        background: repeating-linear-gradient(
+          135deg,
+          var(--ocean) 0,
+          var(--ocean) 10px,
+          var(--ocean-light) 10px,
+          var(--ocean-light) 20px
+        );
+        box-shadow: 0 3px 0 rgba(0, 0, 0, 0.14);
+        color: var(--white);
+        font-family: "Chalkboard SE", "Comic Sans MS", sans-serif;
+        font-weight: bold;
+        font-size: 20px;
+        -webkit-text-stroke: 1px var(--ocean-deep);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .demo-finger {
+        position: absolute;
+        right: -4px;
+        top: 16px;
+        font-size: 30px;
+        line-height: 1;
+        opacity: 0;
+        animation: demoFinger 7s ease-in-out infinite;
+      }
+      .demo-spark {
+        position: absolute;
+        font-size: 22px;
+        opacity: 0;
+        animation: demoSpark 7s ease-out infinite;
+      }
+      .demo-spark.s1 {
+        top: 4px;
+        left: calc(50% + 40px);
+      }
+      .demo-spark.s2 {
+        top: 40px;
+        left: calc(50% - 72px);
+        animation-delay: 0.08s;
+      }
+
+      @keyframes demoDrag {
+        0%,
+        6% {
+          transform: translate(0, 0) scale(1);
+          opacity: 1;
+        }
+        13% {
+          transform: translate(0, 0) scale(1.08);
+        }
+        44% {
+          transform: translate(0, -93px) scale(1.08);
+          opacity: 1;
+        }
+        48% {
+          transform: translate(0, -93px) scale(1);
+          opacity: 1;
+        }
+        50%,
+        94% {
+          transform: translate(0, -93px) scale(1);
+          opacity: 0;
+        }
+        95% {
+          transform: translate(0, 0) scale(1);
+          opacity: 0;
+        }
+        100% {
+          transform: translate(0, 0) scale(1);
+          opacity: 1;
+        }
+      }
+      @keyframes demoFinger {
+        0%,
+        2% {
+          opacity: 0;
+          transform: scale(1);
+        }
+        7% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        11% {
+          transform: scale(0.82);
+        }
+        15%,
+        47% {
+          opacity: 1;
+          transform: scale(0.9);
+        }
+        49%,
+        100% {
+          opacity: 0;
+        }
+      }
+      @keyframes demoSlot {
+        0%,
+        47% {
+          background: var(--white);
+          box-shadow: 0 3px 0 rgba(0, 0, 0, 0.1);
+          transform: scale(1);
+        }
+        36%,
+        46% {
+          transform: scale(1.05);
+          border-color: orange;
+        }
+        50%,
+        86% {
+          background: #fff1c4;
+          box-shadow:
+            0 0 16px 6px rgba(255, 210, 63, 0.85),
+            0 3px 0 rgba(0, 0, 0, 0.1);
+          transform: scale(1);
+          border-color: var(--sun);
+        }
+        94%,
+        100% {
+          background: var(--white);
+          box-shadow: 0 3px 0 rgba(0, 0, 0, 0.1);
+          transform: scale(1);
+          border-color: var(--sun);
+        }
+      }
+      @keyframes demoLabel {
+        0%,
+        48% {
+          opacity: 0;
+        }
+        52%,
+        88% {
+          opacity: 1;
+        }
+        94%,
+        100% {
+          opacity: 0;
+        }
+      }
+      @keyframes demoSpark {
+        0%,
+        49% {
+          opacity: 0;
+          transform: scale(0.3) rotate(0deg);
+        }
+        54% {
+          opacity: 1;
+          transform: scale(1.2) rotate(40deg);
+        }
+        66%,
+        100% {
+          opacity: 0;
+          transform: scale(1.6) rotate(120deg);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .demo-drag,
+        .demo-finger {
+          animation: none;
+          opacity: 0;
+        }
+        .demo-slot {
+          animation: none;
+          background: #fff1c4;
+        }
+        .demo-label {
+          animation: none;
+          opacity: 1;
+        }
+        .demo-spark {
+          animation: none;
+        }
+      }
+
+      /* steps */
+      .steps {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: clamp(7px, 2vw, 10px);
+      }
+      .steps li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: clamp(15px, 4.4vw, 19px);
+        font-weight: bold;
+        line-height: 1.5;
+      }
+      .steps .num {
+        flex-shrink: 0;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: var(--ocean);
+        color: var(--white);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Chalkboard SE", "Comic Sans MS", sans-serif;
+        font-size: 17px;
+        border: 2px solid var(--sun);
+      }
+      .steps em {
+        font-style: normal;
+        color: var(--coral);
+      }
+      .tip {
+        margin: clamp(10px, 3vw, 14px) 0;
+        padding: 8px 12px;
+        background: #fff1c4;
+        border: 2px dashed var(--sun);
+        border-radius: 14px;
+        font-weight: bold;
+        font-size: clamp(14px, 4vw, 17px);
+        line-height: 1.5;
+        text-align: center;
+      }
+      .start-btn {
+        display: block;
+        width: 100%;
+        font-size: clamp(18px, 5vw, 22px);
+        padding: 10px 12px;
+      }
+      .win-card .win-jp {
+        font-family:
+          "Hiragino Maru Gothic ProN", "Hiragino Kaku Gothic ProN",
+          "BIZ UDPGothic", "Meiryo", sans-serif;
+        margin-bottom: 6px;
+      }
     </style>
   </head>
   <body>
     <div class="rotate-msg">
-      <p>🔄 Please rotate your device to portrait mode!</p>
+      <p>
+        🔄 Please rotate your device to portrait mode!<br />
+        <span lang="ja">がめんを たてに してね</span>
+      </p>
     </div>
     <div class="sun"></div>
     <div class="cloud cloud1"></div>
@@ -382,6 +715,13 @@
       <div class="header">
         <a class="reset-btn" href="index.html">⬅️ Back</a>
         <h1>Unit 1a</h1>
+        <button
+          class="reset-btn help-btn"
+          id="helpBtn"
+          aria-label="あそびかた (How to play)"
+        >
+          ❓
+        </button>
         <button class="reset-btn" id="resetBtn">Play Again 🌴</button>
       </div>
       <div class="zone targets" id="targets"></div>
@@ -391,16 +731,53 @@
       <div class="win-card">
         <div class="win-emojis">🌴 Great! 🌴</div>
         <h2>You found all the treasure!</h2>
+        <p class="win-jp" lang="ja">やったね! ぜんぶ 合ったよ!</p>
         <p id="winStats">Adventure Island</p>
         <button class="reset-btn" id="playAgainBtn">Play Again 🌴</button>
       </div>
     </div>
     <div class="overlay show" id="startOverlay">
-      <div class="win-card">
-        <div class="win-emojis">🌴 Drag and Drop 🌴</div>
-        <h2>Ready?</h2>
-        <p>Drag each word to its picture!</p>
-        <button class="reset-btn" id="startBtn">Start 🌴</button>
+      <div class="help-card" lang="ja">
+        <h2 class="help-title">あそびかた 🌴</h2>
+        <p class="help-sub">Drag and Drop</p>
+
+        <div class="demo" aria-hidden="true">
+          <div class="demo-slot">
+            <img src="../images/c.png" alt="" />
+            <div class="demo-label">C</div>
+          </div>
+          <div class="demo-drag">
+            <div class="demo-chip">C</div>
+            <div class="demo-finger">👆</div>
+          </div>
+          <span class="demo-spark s1">✨</span>
+          <span class="demo-spark s2">⭐</span>
+        </div>
+
+        <ol class="steps">
+          <li>
+            <b class="num">1</b>
+            <span>下の <em>ことば</em>を ゆびで おさえよう。</span>
+          </li>
+          <li>
+            <b class="num">2</b>
+            <span>ゆびを はなさずに、おなじ <em>絵</em>まで うごかそう。</span>
+          </li>
+          <li>
+            <b class="num">3</b>
+            <span>合って いたら ひかるよ! ちがったら 下に もどるよ。</span>
+          </li>
+          <li>
+            <b class="num">4</b>
+            <span><em>ぜんぶ</em> 合わせたら クリア!</span>
+          </li>
+        </ol>
+
+        <p class="tip">
+          💡 合うと えいごの 音が 出るよ。聞いて、声に 出して 言おう!
+        </p>
+
+        <button class="reset-btn start-btn" id="startBtn">はじめる! 🌴</button>
       </div>
     </div>
     <script>
@@ -644,6 +1021,9 @@
       document.getElementById("startBtn").addEventListener("click", () => {
         unlockAudio({ type: "click" });
         document.getElementById("startOverlay").classList.remove("show");
+      });
+      document.getElementById("helpBtn").addEventListener("click", () => {
+        document.getElementById("startOverlay").classList.add("show");
       });
       newGame();
     </script>

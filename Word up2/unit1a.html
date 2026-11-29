@@ -257,7 +257,7 @@
         object-fit: contain;
         pointer-events: none;
       }
-      oice-btn:active {
+      .choice-btn:active {
         transform: scale(0.96);
       }
       .choice-btn.correct {
@@ -451,11 +451,269 @@
         transform: translateY(3px);
         box-shadow: none;
       }
+
+      /* ---- help button (header) ---- */
+      .help-btn {
+        background: var(--sun);
+        color: var(--ink);
+        box-shadow: 0 3px 0 #c9a21f;
+        padding: 4px 11px;
+      }
+
+      /* ---- instructions card ---- */
+      .help-card {
+        background: var(--white);
+        border: 4px solid var(--sun);
+        border-radius: 24px;
+        box-shadow: 0 10px 0 rgba(0, 0, 0, 0.15);
+        width: 100%;
+        max-width: 400px;
+        max-height: calc(100dvh - 40px);
+        overflow-y: auto;
+        padding: clamp(14px, 4vw, 24px);
+        font-family:
+          "Hiragino Maru Gothic ProN", "Hiragino Kaku Gothic ProN",
+          "BIZ UDPGothic", "Meiryo", sans-serif;
+        color: var(--ink);
+      }
+      .help-title {
+        font-family:
+          "Chalkboard SE", "Comic Sans MS", "Segoe Print",
+          "Hiragino Maru Gothic ProN", sans-serif;
+        text-align: center;
+        color: var(--coral);
+        -webkit-text-stroke: 1px var(--ocean-deep);
+        font-size: clamp(24px, 7vw, 32px);
+        line-height: 1.2;
+      }
+      .help-sub {
+        text-align: center;
+        font-weight: bold;
+        font-size: clamp(11px, 3vw, 13px);
+        color: #1c9406;
+        margin-bottom: 8px;
+      }
+
+      /* demo: listen, then tap the matching picture (looped by JS) */
+      .demo {
+        position: relative;
+        width: 260px;
+        max-width: 100%;
+        height: 172px;
+        margin: 0 auto 10px;
+      }
+      .d-voice {
+        position: absolute;
+        left: 102px;
+        top: 0;
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: var(--ocean);
+        border: 3px solid var(--ocean-deep);
+        box-shadow: 0 5px 0 #0c5b5e;
+        color: var(--white);
+        font-size: 24px;
+        line-height: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+      }
+      .d-voice:active {
+        transform: translateY(3px);
+        box-shadow: 0 2px 0 #0c5b5e;
+      }
+      .d-voice.speaking,
+      .d-voice.demo-pulse {
+        background: var(--coral);
+        box-shadow: 0 5px 0 #c2522f;
+        animation: pulse 0.6s ease-in-out infinite alternate;
+      }
+      .d-note {
+        position: absolute;
+        top: 8px;
+        font-size: 22px;
+        font-weight: bold;
+        color: var(--ocean);
+        opacity: 0;
+        pointer-events: none;
+      }
+      .d-note.n1 {
+        left: 76px;
+      }
+      .d-note.n2 {
+        left: 172px;
+      }
+      .d-notes.on .d-note {
+        animation: noteFloat 1.3s ease-out infinite;
+      }
+      .d-notes.on .d-note.n2 {
+        animation-delay: 0.25s;
+      }
+      @keyframes noteFloat {
+        0% {
+          opacity: 0;
+          transform: translateY(8px) scale(0.6);
+        }
+        30% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0;
+          transform: translateY(-10px) scale(1.2);
+        }
+      }
+      .d-card {
+        position: absolute;
+        top: 72px;
+        width: 66px;
+        height: 66px;
+        padding: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--white);
+        border: 3px solid #1c9406;
+        border-radius: 12px;
+        box-shadow: 0 4px 0 rgba(0, 0, 0, 0.12);
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+      }
+      .d-card img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+      }
+      .d-card.l {
+        left: 14px;
+      }
+      .d-card.m {
+        left: 97px;
+      }
+      .d-card.r {
+        left: 180px;
+      }
+      .d-card.wrong {
+        border-color: var(--coral);
+        animation: shake 0.4s;
+      }
+      .d-card.ok {
+        border-color: #5fd66a;
+        box-shadow:
+          0 0 14px 5px rgba(95, 214, 106, 0.8),
+          0 4px 0 rgba(0, 0, 0, 0.12);
+      }
+      .d-fb {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 146px;
+        text-align: center;
+        font-family: "Chalkboard SE", "Comic Sans MS", sans-serif;
+        font-weight: bold;
+        font-size: 17px;
+        color: #1d7a2c;
+        opacity: 0;
+        transform: scale(0.8);
+        transition:
+          opacity 0.2s,
+          transform 0.2s;
+      }
+      .d-fb.bad {
+        color: #c2522f;
+      }
+      .d-fb.on {
+        opacity: 1;
+        transform: scale(1);
+      }
+      .d-finger {
+        position: absolute;
+        left: 0;
+        top: 0;
+        z-index: 5;
+        font-size: 30px;
+        line-height: 1;
+        opacity: 0;
+        pointer-events: none;
+        transform: translate(116px, 26px);
+        transition:
+          transform 0.6s ease,
+          opacity 0.3s;
+      }
+      .d-finger span {
+        display: block;
+        transition: transform 0.15s;
+      }
+      .d-finger.tap span {
+        transform: scale(0.82);
+      }
+
+      /* steps */
+      .steps {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: clamp(7px, 2vw, 10px);
+      }
+      .steps li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: clamp(15px, 4.4vw, 19px);
+        font-weight: bold;
+        line-height: 1.5;
+      }
+      .steps .num {
+        flex-shrink: 0;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: #1c9406;
+        color: var(--sun);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Chalkboard SE", "Comic Sans MS", sans-serif;
+        font-size: 17px;
+        border: 2px solid var(--sun);
+      }
+      .steps em {
+        font-style: normal;
+        color: var(--coral);
+      }
+      .tip {
+        margin: clamp(10px, 3vw, 14px) 0;
+        padding: 8px 12px;
+        background: #fff1c4;
+        border: 2px dashed var(--sun);
+        border-radius: 14px;
+        font-weight: bold;
+        font-size: clamp(13px, 3.7vw, 16px);
+        line-height: 1.5;
+        text-align: center;
+      }
+      .start-btn {
+        display: block;
+        width: 100%;
+        font-size: clamp(18px, 5vw, 22px);
+        padding: 10px 12px;
+      }
+      .win-card .win-jp {
+        font-family:
+          "Hiragino Maru Gothic ProN", "Hiragino Kaku Gothic ProN",
+          "BIZ UDPGothic", "Meiryo", sans-serif;
+        margin-bottom: 6px;
+      }
     </style>
   </head>
   <body>
     <div class="rotate-msg">
-      <p>🔄 Please rotate your device to portrait mode!</p>
+      <p>
+        🔄 Please rotate your device to portrait mode!<br />
+        <span lang="ja">がめんを たてに してね</span>
+      </p>
     </div>
     <div class="sun"></div>
     <div class="cloud cloud1"></div>
@@ -465,6 +723,13 @@
       <div class="header">
         <a class="reset-btn" href="index.html">⬅️ Back</a>
         <h1>Unit 1a</h1>
+        <button
+          class="reset-btn help-btn"
+          id="helpBtn"
+          aria-label="あそびかた (How to play)"
+        >
+          ❓
+        </button>
         <button class="reset-btn" id="resetBtn">Play Again 🦜</button>
       </div>
 
@@ -490,15 +755,59 @@
     </div>
 
     <div class="overlay show" id="introOverlay">
-      <div class="win-card intro-card">
-        <div class="example-label">How to play</div>
-        <button class="intro-voice-btn" id="introVoiceBtn" type="button">
-          🔊
-        </button>
-        <p>
-          Tap the speaker to hear the sentence, then tap the matching picture!
+      <div class="help-card" lang="ja">
+        <h2 class="help-title">あそびかた 🌴</h2>
+        <p class="help-sub">Listen and Tap</p>
+
+        <div class="demo">
+          <div class="d-notes" id="dNotes" aria-hidden="true">
+            <span class="d-note n1">♪</span>
+            <span class="d-note n2">♫</span>
+          </div>
+          <button
+            class="d-voice"
+            id="introVoiceBtn"
+            type="button"
+            aria-label="Hear the example"
+          >
+            🔊
+          </button>
+          <div class="d-card l" id="dCardL" aria-hidden="true">
+            <img id="dImgL" src="" alt="" />
+          </div>
+          <div class="d-card m" id="dCardM" aria-hidden="true">
+            <img id="dImgM" src="" alt="" />
+          </div>
+          <div class="d-card r" id="dCardR" aria-hidden="true">
+            <img id="dImgR" src="" alt="" />
+          </div>
+          <div class="d-fb" id="dFb" aria-hidden="true"></div>
+          <div class="d-finger" id="dFinger" aria-hidden="true">
+            <span>👆</span>
+          </div>
+        </div>
+
+        <ol class="steps">
+          <li>
+            <b class="num">1</b>
+            <span><em>🔊</em> を おして、音を 聞こう。</span>
+          </li>
+          <li>
+            <b class="num">2</b>
+            <span>音に 合う <em>絵</em>を タップしよう。</span>
+          </li>
+          <li>
+            <b class="num">3</b>
+            <span>合って いたら つぎへ! ちがったら もう 一回!</span>
+          </li>
+        </ol>
+
+        <p class="tip">
+          💡 もう 一回 聞くには 🔊 を おそう。<br />
+          れいの 🔊 も おして みよう!
         </p>
-        <button class="ok-btn" id="introOkBtn">OK</button>
+
+        <button class="ok-btn start-btn" id="introOkBtn">はじめる! 🌴</button>
       </div>
     </div>
 
@@ -506,6 +815,7 @@
       <div class="win-card">
         <div class="win-emojis">🏆 Great! 🏆</div>
         <h2>You finished all the questions!</h2>
+        <p class="win-jp" lang="ja">やったね! ぜんぶ できたよ!</p>
         <p id="winStats">Adventure Island</p>
         <button class="reset-btn" id="playAgainBtn">Play Again 🌴</button>
       </div>
@@ -697,13 +1007,132 @@
       document
         .getElementById("playAgainBtn")
         .addEventListener("click", newGame);
+      let introSeen = false;
       document.getElementById("introOkBtn").addEventListener("click", () => {
         if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        stopDemo();
         document.getElementById("introOverlay").classList.remove("show");
-        newGame();
+        if (!introSeen) {
+          introSeen = true;
+          newGame(); // first time: start the game
+        } // reopened with the ❓ button: just go back to the game
       });
 
       gameQuestions = shuffle([...QUESTIONS, ...QUESTIONS]);
+
+      /* ---- instructions demo: listen, tap a wrong picture, then the right one ----
+         Uses QUESTIONS[0] as the right answer and QUESTIONS[1] / [2] as the others. */
+      const introOverlay = document.getElementById("introOverlay");
+      const dNotes = document.getElementById("dNotes");
+      const dVoice = document.getElementById("introVoiceBtn");
+      const dCardL = document.getElementById("dCardL");
+      const dCardM = document.getElementById("dCardM");
+      const dCardR = document.getElementById("dCardR");
+      const dFb = document.getElementById("dFb");
+      const dFinger = document.getElementById("dFinger");
+      const demoRight = QUESTIONS[0];
+      const demoLeft = QUESTIONS[1 % QUESTIONS.length];
+      const demoOther = QUESTIONS[2 % QUESTIONS.length];
+      document.getElementById("dImgM").src = demoRight.img;
+      document.getElementById("dImgL").src = demoLeft.img;
+      document.getElementById("dImgR").src = demoOther.img;
+
+      const F_VOICE = "translate(116px, 26px)";
+      const F_LEFT = "translate(33px, 100px)";
+      const F_MID = "translate(116px, 100px)";
+      const reduceMotion =
+        window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let demoToken = 0;
+      const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+      function showFb(text, bad) {
+        dFb.textContent = text;
+        dFb.classList.toggle("bad", !!bad);
+        dFb.classList.add("on");
+      }
+
+      function demoReset() {
+        [dCardL, dCardM, dCardR].forEach((c) =>
+          c.classList.remove("ok", "wrong"),
+        );
+        dFb.classList.remove("on");
+        dNotes.classList.remove("on");
+        dVoice.classList.remove("demo-pulse");
+        dFinger.classList.remove("tap");
+        dFinger.style.transition = "none";
+        dFinger.style.opacity = 0;
+        dFinger.style.transform = F_VOICE;
+        void dFinger.offsetWidth; // apply the reset before animating again
+        dFinger.style.transition = "";
+      }
+
+      async function tap() {
+        dFinger.classList.add("tap");
+        await sleep(200);
+        dFinger.classList.remove("tap");
+      }
+
+      function stopDemo() {
+        demoToken++;
+        dNotes.classList.remove("on");
+        dVoice.classList.remove("demo-pulse");
+      }
+
+      async function runDemo() {
+        const token = ++demoToken;
+        const alive = () => token === demoToken;
+
+        if (reduceMotion) {
+          dCardM.classList.add("ok");
+          showFb("🎉 That's right!");
+          return;
+        }
+
+        while (alive()) {
+          demoReset();
+          await sleep(600);
+          if (!alive()) return;
+
+          // 1. tap the speaker and "listen"
+          dFinger.style.opacity = 1;
+          await sleep(500);
+          await tap();
+          dVoice.classList.add("demo-pulse");
+          dNotes.classList.add("on");
+          await sleep(1500);
+          dVoice.classList.remove("demo-pulse");
+          dNotes.classList.remove("on");
+          if (!alive()) return;
+
+          // 2. tap a wrong picture first: "Try again!"
+          dFinger.style.transform = F_LEFT;
+          await sleep(750);
+          await tap();
+          dCardL.classList.add("wrong");
+          showFb("❌ Try again!", true);
+          await sleep(1300);
+          dCardL.classList.remove("wrong");
+          dFb.classList.remove("on");
+          if (!alive()) return;
+
+          // 3. tap the right picture
+          dFinger.style.transform = F_MID;
+          await sleep(750);
+          await tap();
+          dCardM.classList.add("ok");
+          showFb("🎉 That's right!");
+          dFinger.style.opacity = 0;
+          await sleep(2600);
+          if (!alive()) return;
+        }
+      }
+
+      document.getElementById("helpBtn").addEventListener("click", () => {
+        introOverlay.classList.add("show");
+        runDemo();
+      });
+      runDemo();
     </script>
   </body>
 </html>
