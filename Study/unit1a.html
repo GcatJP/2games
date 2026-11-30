@@ -354,15 +354,26 @@
       /* ---------------- sound ---------------- */
       let curAudio = null;
       function playLetter(letter) {
+        const url = `${AUDIO_PATH}${letter}.m4a`;
         if (curAudio) curAudio.pause();
-        curAudio = new Audio(`${AUDIO_PATH}${letter}.m4a`);
-        curAudio.play().catch(() => {});
+        curAudio = new Audio(url);
+        curAudio.play().catch((err) => {
+          alert("Audio problem: " + url + " / " + err.message); // temporary, delete after testing
+        });
       }
-      // the big 🔊 button in every battle question
-      document.addEventListener("click", (e) => {
-        const b = e.target.closest("[data-letter-sound]");
-        if (b) playLetter(b.dataset.letterSound);
-      });
+
+      // one listener for the 🔊 battle button AND the letter cards
+      // (the "true" at the end makes it run first, before other scripts can block it)
+      document.addEventListener(
+        "click",
+        (e) => {
+          const b = e.target.closest("[data-letter-sound]");
+          if (b) return playLetter(b.dataset.letterSound);
+          const c = e.target.closest(".letter-card[data-letter]");
+          if (c) playLetter(c.dataset.letter);
+        },
+        true,
+      );
 
       /* ---------------- battle questions ----------------
          Round 1: 2 letters to choose from.  Round 2: 4 letters.
@@ -545,25 +556,17 @@
 
       /* ---------------- the how-to-play text ---------------- */
       const STUDY_STEPS = `
-        <ol class="steps">
-          <li><b class="num">1</b><span>下の <span class="en">もじカード</span>を タップ！ その もじの 音が <ruby>聞<rt>き</rt></ruby>こえるよ。</span></li>
-          <li><b class="num">2</b><span>タップした カードには <b>⭐</b> が つくよ。</span></li>
-          <li><b class="num">3</b><span><span class="en">26</span>まい ぜんぶ タップすると、<b>⚔️ バトル</b>の ボタンが おせるように なるよ！</span></li>
-        </ol>`;
+  <ol class="steps">
+    <li><b class="num">1</b><span>カードを タップ！ 🔊 おとが きこえるよ。</span></li>
+    <li><b class="num">2</b><span>ぜんぶ タップすると、<b>⚔️ バトル</b>が できるよ！</span></li>
+  </ol>`;
 
       const BATTLE_STEPS = `
-        <ol class="steps">
-          <li><b class="num">1</b><span><b>🔊</b> を おして、音を <ruby>聞<rt>き</rt></ruby>こう。 なんかいでも おして いいよ。</span></li>
-          <li><b class="num">2</b><span>その 音の もじを えらんで タップ！</span></li>
-          <li><b class="num">3</b><span><b class="good">⭕ あたり</b> → モンスターを こうげき！ <span class="en">HP</span>（モンスターの ちから）が へるよ。</span></li>
-          <li><b class="num">4</b><span><b class="bad">❌ まちがい</b> → ハート <b>❤️</b> が 1つ へるよ。 <b class="good">みどりの ボタン</b>が こたえ。 それを タップして つぎへ！</span></li>
-          <li><b class="num">5</b><span><span class="en">HP</span>が 0に なったら <span class="en">ROUND CLEAR!</span> 3つの ラウンドを クリアしたら しょうり！</span></li>
-          <li><b class="num">6</b><span>ハートが ぜんぶ なくなったら、おなじ ラウンドを もういちど。 だいじょうぶ！</span></li>
-        </ol>
-        <div class="tip">
-          💡 ラウンドが すすむと、えらぶ もじが ふえて むずかしく なるよ。<br>
-          💡 <b>耳</b>を すまして、音を よく <ruby>聞<rt>き</rt></ruby>いてね。 もじの「なまえ」ではなく、「おと」だよ！
-        </div>`;
+  <ol class="steps">
+    <li><b class="num">1</b><span>🔊 を きいて、おなじ おとの もじを タップ！</span></li>
+    <li><b class="num">2</b><span><b class="good">⭕</b> モンスターを やっつけよう！</span></li>
+    <li><b class="num">3</b><span><b class="bad">❌</b> ハートが へるよ。 <b class="good">みどりの ボタン</b>を タップ！</span></li>
+  </ol>`;
 
       function openHelp() {
         const card = document.getElementById("helpCard");
@@ -628,41 +631,28 @@
               </p>
             </div>
 
-            <div class="howto">
-              <div class="howto-title">📖 あそびかた</div>
-              <p class="jp" style="margin-bottom:6px;">
-                この ページは ２つの ぶぶんで できています。<br>
-                <b>① べんきょう</b> → <b>② モンスターと バトル</b>
-              </p>
+        <div class="howto">
+  <div class="howto-title">📖 あそびかた</div>
 
-              <h3 class="part-title">① べんきょう</h3>
-              ${STUDY_STEPS}
-              <div class="practice">
-                <div class="hint">👇 まず ためして みよう！</div>
-                <div class="letter-card practice-card" data-letter="b">
-                  <div class="letter-big">b</div>
-                  <div class="letter-snd">🔊</div>
-                </div>
-              </div>
+  <h3 class="part-title">① べんきょう</h3>
+  ${STUDY_STEPS}
+  <div class="practice">
+    <div class="hint">👇 ためして みよう！</div>
+    <div class="letter-card practice-card" data-letter="b">
+      <div class="letter-big">b</div>
+      <div class="letter-snd">🔊</div>
+    </div>
+  </div>
 
-              <h3 class="part-title">② バトル</h3>
-              <p class="jp" style="margin-bottom:6px;">
-                下の ようすを みてね。 まちがえた ときと、あっていた ときの
-                ２つが でるよ。
-              </p>
-              ${demoHtml()}
-              ${BATTLE_STEPS}
-            </div>
+  <h3 class="part-title">② バトル</h3>
+  ${demoHtml()}
+  ${BATTLE_STEPS}
+</div>
 
             <h2 class="section-title">もじの カード</h2>`,
           gemHtml: `<div class="letter-grid">${letterCards}</div>`,
           onMount(root) {
             // play the recorded sound when a letter card is tapped
-            root
-              .querySelectorAll(".letter-card")
-              .forEach((c) =>
-                c.addEventListener("click", () => playLetter(c.dataset.letter)),
-              );
 
             // animated demo inside the instructions
             runDemo(root.querySelector(".demo"));
