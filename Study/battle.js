@@ -693,7 +693,6 @@ const Battle = (() => {
     if (type === "vocab") {
       return {
         icon: iconOf(p, item),
-        jp: "ただしい ことばを えらぼう！",
         en: prompt,
         options: options.map(labelOf),
         answer: labelOf(item),
@@ -702,8 +701,6 @@ const Battle = (() => {
     if (type === "sentence") {
       return {
         icon: iconOf(p, item),
-        jp: "ただしい こたえを えらぼう！",
-        spaced: !prompt,
         en: prompt,
         options: options.map((o) => p.sentence(o, ctx)),
         answer: p.sentence(item, ctx),
