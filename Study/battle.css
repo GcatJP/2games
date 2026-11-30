@@ -688,7 +688,7 @@ p.jp {
   font-weight: 900;
   font-size: clamp(2rem, 9vw, 3rem);
   color: #fff566;
-  -webkit-text-stroke: 1px #d4380d;
+  -webkit-text-stroke: 2px #d4380d;
   text-shadow: 0 4px 0 #d4380d;
   pointer-events: none;
   z-index: 5;
@@ -761,7 +761,7 @@ p.jp {
   font-weight: 900;
   font-size: clamp(2rem, 11vw, 3.4rem);
   color: #fff566;
-  -webkit-text-stroke: 1px #d4380d;
+  -webkit-text-stroke: 2px #d4380d;
   text-shadow: 0 5px 0 #d4380d;
   text-align: center;
   line-height: 1.1;
@@ -977,7 +977,7 @@ p.jp {
   text-align: center;
   font-size: clamp(1.8rem, 8vw, 2.6rem);
   color: #fff566;
-  -webkit-text-stroke: 1px var(--heading);
+  -webkit-text-stroke: 2px var(--heading);
   text-shadow: 0 4px 0 #b85c00;
   margin-bottom: 4px;
 }

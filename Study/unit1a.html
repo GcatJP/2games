@@ -7,616 +7,683 @@
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
     />
     <title>Unit 1a. Phonics | Adventure Island 2</title>
-
+    <link rel="stylesheet" href="battle.css" />
     <style>
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-        -webkit-tap-highlight-color: transparent;
+      ruby rt {
+        font-size: 0.5em;
       }
 
-      :root {
-        --font-chalk:
-          "Chalkboard SE", "Comic Sans MS", "Segoe Print", sans-serif;
-        --font-jp:
-          "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
-        --green-bg: #4f7831;
-        --green-panel: #ffffff;
-        --yellow-btn: #ffd600;
-        --yellow-btn-active: #ffc200;
-        --heading: #ff8c1a;
-        --correct: #38a446;
-        --wrong: #e6483a;
-      }
-
-      html,
-      body {
-        width: 100%;
-        min-height: 100%;
-        overflow-x: hidden;
-      }
-
-      body {
-        font-family: var(--font-jp);
-        background: var(--green-bg);
-        background-image: radial-gradient(
-          circle at 20% 10%,
-          #5c8a3a 0%,
-          #4f7831 55%
-        );
-        min-height: 100vh;
-        min-height: 100dvh;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        padding: 20px 14px 60px;
-      }
-
-      h1.page-title {
-        font-family: var(--font-chalk);
-        color: #fff566;
-        -webkit-text-stroke: 1.5px var(--heading);
-        text-align: center;
-        font-size: clamp(1.4rem, 6vw, 2.4rem);
-        letter-spacing: 0.02em;
-        margin-bottom: 18px;
-      }
-      .back-btn {
-        position: fixed;
-        top: 16px;
-        left: 16px;
-        font-family: var(--font-chalk);
-        font-weight: 700;
-        font-size: 0.95rem;
-        color: #5a4200;
-        background: var(--yellow-btn);
-        border: 3px solid #333;
-        border-radius: 999px;
-        padding: 8px 16px;
-        text-decoration: none;
-        z-index: 10;
-        box-shadow: 0 3px 0 #333;
-        transition:
-          transform 0.08s ease,
-          background 0.15s ease;
-      }
-
-      .back-btn:active {
-        transform: scale(0.96);
-        background: var(--yellow-btn-active);
-      }
-
-      @media (max-width: 480px) {
-        .back-btn {
-          top: 10px;
-          left: 10px;
-          padding: 6px 12px;
-          font-size: 0.85rem;
-        }
-      }
-      #app {
-        width: 100%;
-        max-width: 640px;
-        background: var(--green-panel);
-        border-radius: 22px;
-        border: 4px solid #2f4a1c;
-        box-shadow:
-          0 8px 0 #2f4a1c,
-          0 14px 24px rgba(0, 0, 0, 0.25);
-        padding: 22px 18px 26px;
-      }
-
-      .badge {
-        display: inline-block;
-        background: var(--heading);
-        color: #fff;
-        font-family: var(--font-chalk);
-        font-size: 0.9rem;
-        padding: 4px 14px;
-        border-radius: 999px;
-        margin-bottom: 10px;
-      }
-
-      h2.section-title {
-        font-family: var(--font-chalk);
-        color: var(--heading);
-        font-size: clamp(1.2rem, 5vw, 1.7rem);
-        margin-bottom: 14px;
-        border-bottom: 3px dashed #ffe08a;
-        padding-bottom: 8px;
-      }
-
-      p.jp {
-        font-size: clamp(1rem, 4vw, 1.15rem);
-        line-height: 1.9;
-        color: #333;
-        margin-bottom: 14px;
-      }
-
-      .en {
-        color: #1e6fbf;
-        font-family: var(--font-chalk);
-        font-weight: 700;
-      }
-
-      /* --- alphabet cards --- */
-      .letter-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
-        gap: 12px;
-        margin: 16px 0 22px;
-      }
-
+      /* ---------- letter cards (study page) ---------- */
       .letter-card {
-        border: 3px solid #333;
-        border-radius: 14px;
-        overflow: hidden;
-        text-align: center;
+        position: relative;
+        transition: transform 0.1s ease;
+      }
+      .letter-card:active {
+        transform: scale(0.94);
+      }
+      .letter-card.got {
+        border-color: #7b3fe4;
+        box-shadow: 0 0 0 3px #d9c4ff;
+      }
+      .letter-card .letter-snd {
+        font-size: 1.1rem;
+        padding: 4px 0 6px;
+        border-top: 3px solid #333;
         background: #fff;
       }
 
-      .letter-big {
-        font-family: var(--font-chalk);
-        font-weight: 700;
-        font-size: 2.3rem;
+      /* ---------- battle question: letter buttons + sound button ---------- */
+      .opt-btn.letter-opt {
+        font-size: clamp(2.2rem, 11vw, 3.2rem);
         line-height: 1.1;
-        color: #333;
-        padding: 10px 0 8px;
-        background: #f4f8ee;
-        border-bottom: 3px solid #333;
+        padding: 14px 8px;
       }
-
-      .letter-sound {
-        margin: 8px auto;
-      }
-
-      .note-box {
-        background: #eaf4ff;
-        border: 3px dashed #6fb1ff;
-        border-radius: 14px;
-        padding: 12px 16px;
-        margin-bottom: 18px;
-      }
-
-      .note-box .jp {
-        margin-bottom: 0;
-        font-size: 0.98rem;
-      }
-
-      /* --- buttons --- */
-      .btn {
-        font-family: var(--font-chalk);
-        font-weight: 700;
-        color: #5a4200;
-        background: var(--yellow-btn);
-        border: 3px solid #333;
-        border-radius: 12px;
-        cursor: pointer;
-        padding: 12px 18px;
-        font-size: clamp(1rem, 4.5vw, 1.2rem);
-        width: 100%;
-        display: block;
-        text-align: center;
-        transition:
-          transform 0.08s ease,
-          background 0.15s ease;
-      }
-
-      .btn:active {
-        transform: scale(0.97);
-        background: var(--yellow-btn-active);
-      }
-
-      .btn-primary {
-        max-width: 260px;
-        margin: 8px auto 0;
-      }
-
-      .btn-row {
-        display: flex;
-        justify-content: center;
-        margin-top: 18px;
-      }
-
-      /* --- quiz screen --- */
-      .progress {
-        font-family: var(--font-chalk);
-        color: #777;
-        font-size: 0.95rem;
-        margin-bottom: 10px;
-      }
-
-      .quiz-label {
-        display: inline-block;
-        font-family: var(--font-chalk);
-        background: #eef7e2;
-        color: #4a7a2a;
-        border: 2px solid #4a7a2a;
-        border-radius: 999px;
-        padding: 3px 12px;
-        font-size: 0.85rem;
-        margin-bottom: 12px;
-      }
-
-      /* big play-sound button for the quiz */
-      .big-speak-btn {
-        display: block;
-        margin: 0 auto 22px;
-        width: 96px;
-        height: 96px;
-        border-radius: 50%;
+      .sound-btn {
         background: var(--heading);
         color: #fff;
         border: 4px solid #333;
-        font-size: 2.6rem;
+        border-radius: 50%;
+        width: 84px;
+        height: 84px;
+        font-size: 2.4rem;
         display: flex;
         align-items: center;
         justify-content: center;
+        margin: 0 auto 14px;
         cursor: pointer;
-        transition:
-          transform 0.08s ease,
-          background 0.15s ease;
+        padding: 0;
+        animation: pulseBtn 1.2s ease-in-out infinite;
       }
-
-      .big-speak-btn:active {
-        transform: scale(0.92);
+      .sound-btn:active {
+        transform: scale(0.9);
         background: #e67a00;
       }
 
-      .question-jp {
-        text-align: center;
-        font-size: clamp(1.05rem, 4.5vw, 1.3rem);
-        margin-bottom: 18px;
-        color: #333;
+      /* ---------- instructions ---------- */
+      .howto {
+        background: #fff8e1;
+        border: 3px solid #ffb300;
+        border-radius: 18px;
+        padding: 14px 14px 12px;
+        margin: 4px 0 20px;
       }
-
-      .letter-options {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 16px;
-        margin-bottom: 14px;
-      }
-
-      .opt-btn {
+      .howto-title {
         font-family: var(--font-chalk);
-        font-size: clamp(2rem, 10vw, 3rem);
-        font-weight: 700;
-        background: #fff;
-        border: 3px solid #333;
-        border-radius: 16px;
-        padding: 22px 8px;
-        cursor: pointer;
-        color: #333;
-        transition:
-          transform 0.08s ease,
-          background 0.15s ease;
-      }
-
-      .opt-btn:active {
-        transform: scale(0.97);
-      }
-
-      .opt-btn.correct {
-        background: var(--correct);
         color: #fff;
-        border-color: #256b32;
+        background: var(--heading);
+        display: inline-block;
+        border-radius: 999px;
+        padding: 4px 16px;
+        font-size: 1.05rem;
+        margin-bottom: 10px;
       }
-
-      .opt-btn.wrong {
-        background: var(--wrong);
-        color: #fff;
-        border-color: #a12c22;
-      }
-
-      .opt-btn[disabled] {
-        cursor: default;
-      }
-
-      .feedback {
-        text-align: center;
+      .part-title {
         font-family: var(--font-chalk);
+        color: #1e6fbf;
         font-size: 1.1rem;
-        min-height: 1.6em;
-        margin-bottom: 8px;
+        margin: 14px 0 8px;
+        padding-bottom: 4px;
+        border-bottom: 3px dashed #ffe08a;
       }
-
-      .feedback.good {
-        color: var(--correct);
+      .steps {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
       }
-
-      .feedback.bad {
-        color: var(--wrong);
+      .steps li {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        font-size: clamp(0.98rem, 4vw, 1.1rem);
+        line-height: 1.7;
+        color: #333;
       }
-
-      /* --- result screen --- */
-      .result-emoji {
-        font-size: 3.2rem;
-        text-align: center;
-        margin-bottom: 6px;
-      }
-      .result-icon {
-        height: clamp(50px, 14vw, 90px);
-        width: auto;
-      }
-
-      .result-row {
+      .steps .num {
+        flex-shrink: 0;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: #7b3fe4;
+        color: #ffe14d;
+        border: 2px solid #ffe14d;
+        font-family: var(--font-chalk);
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: 12px;
-        margin-bottom: 6px;
+        margin-top: 2px;
       }
-      .result-score {
-        text-align: center;
-        font-family: var(--font-chalk);
-        font-size: 1.6rem;
-        color: var(--heading);
-        margin-bottom: 10px;
+      .steps b.good {
+        color: var(--correct);
+      }
+      .steps b.bad {
+        color: var(--wrong);
+      }
+      .tip {
+        margin-top: 14px;
+        padding: 8px 12px;
+        background: #eaf4ff;
+        border: 3px dashed #6fb1ff;
+        border-radius: 14px;
+        font-size: 0.95rem;
+        line-height: 1.7;
+        color: #333;
       }
 
-      .result-msg {
+      /* try-it card */
+      .practice {
         text-align: center;
+        margin: 14px 0 4px;
+      }
+      .practice .hint {
+        font-family: var(--font-chalk);
+        color: #7b3fe4;
+        font-size: 1rem;
+        margin-bottom: 6px;
+        animation: pulseBtn 1.2s ease-in-out infinite;
+      }
+      .practice .letter-card {
+        width: 112px;
+        margin: 0 auto;
+      }
+
+      /* animated demo (a tiny pretend battle question) */
+      .demo {
+        position: relative;
+        width: 260px;
+        max-width: 100%;
+        height: 196px;
+        margin: 6px auto 12px;
+        background: #f4f8ee;
+        border: 3px dashed #9ccc65;
+        border-radius: 16px;
+        overflow: hidden;
+      }
+      .d-hearts {
+        position: absolute;
+        top: 4px;
+        left: 8px;
+        font-size: 0.85rem;
+      }
+      .d-spk {
+        position: absolute;
+        left: 99px;
+        top: 6px;
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: var(--heading);
+        border: 3px solid #333;
+        font-size: 1.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .d-spk.on {
+        animation: pulseBtn 0.5s ease-in-out infinite;
+      }
+      .d-note {
+        position: absolute;
+        left: 160px;
+        top: 14px;
+        font-family: var(--font-chalk);
+        font-weight: 700;
+        color: #1e6fbf;
         font-size: 1.1rem;
+        opacity: 0;
+        transition: opacity 0.2s;
+      }
+      .d-note.on {
+        opacity: 1;
+      }
+      .d-opt {
+        position: absolute;
+        top: 78px;
+        width: 86px;
+        height: 56px;
+        background: #fff;
+        border: 3px solid #333;
+        border-radius: 12px;
+        box-shadow: 0 4px 0 #333;
+        font-family: var(--font-chalk);
+        font-weight: 700;
+        font-size: 2rem;
         color: #333;
-        margin-bottom: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .d-opt.l {
+        left: 22px;
+      }
+      .d-opt.r {
+        left: 146px;
+      }
+      .d-opt.wrong {
+        background: var(--wrong);
+        border-color: #a12c22;
+        box-shadow: 0 4px 0 #a12c22;
+        color: #fff;
+      }
+      .d-opt.correct {
+        background: var(--correct);
+        border-color: #256b32;
+        box-shadow: 0 4px 0 #256b32;
+        color: #fff;
+      }
+      .d-opt.tap-me {
+        animation: pulseBtn 0.8s ease-in-out infinite;
+      }
+      .d-fb {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 146px;
+        text-align: center;
+        font-family: var(--font-chalk);
+        font-weight: 700;
+        font-size: 0.95rem;
+        line-height: 1.4;
+        opacity: 0;
+        transition: opacity 0.2s;
+      }
+      .d-fb.on {
+        opacity: 1;
+      }
+      .d-fb.good {
+        color: var(--correct);
+      }
+      .d-fb.bad {
+        color: var(--wrong);
+      }
+      .d-finger {
+        position: absolute;
+        left: 0;
+        top: 0;
+        z-index: 5;
+        font-size: 30px;
+        line-height: 1;
+        opacity: 0;
+        pointer-events: none;
+        transform: translate(118px, 26px);
+        transition:
+          transform 0.6s ease,
+          opacity 0.3s;
+      }
+      .d-finger.tap {
+        font-size: 25px;
+      }
+
+      /* ---------- help button + pop-up ---------- */
+      .help-fab {
+        position: fixed;
+        top: 16px;
+        right: 72px;
+        z-index: 10;
+        font-family: var(--font-chalk);
+        font-weight: 700;
+        font-size: 1.1rem;
+        background: #ffd600;
+        border: 3px solid #333;
+        border-radius: 999px;
+        padding: 4px 12px;
+        box-shadow: 0 3px 0 #333;
+        cursor: pointer;
+      }
+      .help-fab:active {
+        transform: scale(0.94);
+      }
+      .overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.62);
+        align-items: center;
+        justify-content: center;
+        z-index: 50;
+        padding: 14px;
+      }
+      .overlay.show {
+        display: flex;
+      }
+      .help-card {
+        background: #fff;
+        border: 4px solid var(--heading);
+        border-radius: 22px;
+        box-shadow: 0 8px 0 rgba(0, 0, 0, 0.25);
+        width: 100%;
+        max-width: 420px;
+        max-height: calc(100dvh - 28px);
+        overflow-y: auto;
+        padding: 16px 16px 18px;
+      }
+      .help-card h2 {
+        font-family: var(--font-chalk);
+        text-align: center;
+        color: var(--heading);
+        font-size: 1.5rem;
+        margin-bottom: 4px;
+      }
+      @media (max-width: 480px) {
+        .help-fab {
+          top: 10px;
+          right: 62px;
+          padding: 3px 10px;
+        }
       }
     </style>
   </head>
-
   <body>
     <h1 class="page-title">Unit 1a</h1>
     <a class="back-btn" href="index.html">← Back</a>
+    <button class="help-fab" id="helpFab" aria-label="あそびかた">❓</button>
     <div id="app"></div>
+
+    <!-- pop-up: how to fight (shown automatically the first time the Battle starts, and by the ❓ button) -->
+    <div class="overlay" id="helpOverlay">
+      <div class="help-card" id="helpCard"></div>
+    </div>
+
     <script src="review.js"></script>
-
+    <script src="battle.js"></script>
     <script>
-      /* ---------------- Phonics data: the 26 letter sounds ---------------- */
-      // Your own recordings, one per letter: audio/a.m4a, audio/b.m4a, ... audio/z.m4a
-      const AUDIO_PATH = "../audio/"; // adjust if your audio folder lives somewhere else
+      const AUDIO_PATH = "../audio/"; // your phonics recordings (a.m4a, b.m4a, ... z.m4a)
+      const U = Battle.util;
+      const LETTERS = "abcdefghijklmnopqrstuvwxyz".split("");
 
-      const LETTERS = [
-        "a",
-        "b",
-        "c",
-        "d",
-        "e",
-        "f",
-        "g",
-        "h",
-        "i",
-        "j",
-        "k",
-        "l",
-        "m",
-        "n",
-        "o",
-        "p",
-        "q",
-        "r",
-        "s",
-        "t",
-        "u",
-        "v",
-        "w",
-        "x",
-        "y",
-        "z",
-      ];
-
-      function playSound(letter) {
-        const audio = new Audio(`${AUDIO_PATH}${letter}.m4a`);
-        audio.play().catch(() => {});
-        return audio;
+      /* ---------------- sound ---------------- */
+      let curAudio = null;
+      function playLetter(letter) {
+        if (curAudio) curAudio.pause();
+        curAudio = new Audio(`${AUDIO_PATH}${letter}.m4a`);
+        curAudio.play().catch(() => {});
       }
+      // the big 🔊 button in every battle question
+      document.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-letter-sound]");
+        if (b) playLetter(b.dataset.letterSound);
+      });
 
-      /* ---------------- helpers ---------------- */
-      function shuffle(arr) {
-        const a = arr.slice();
-        for (let i = a.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [a[i], a[j]] = [a[j], a[i]];
-        }
-        return a;
-      }
-
-      function sample(arr, n) {
-        return shuffle(arr).slice(0, n);
-      }
-
-      /* ---------------- build the quiz ---------------- */
-      // 12 of the 26 letters. Each question is the target letter + one random
-      // other letter, shown in random left/right order.
-      function buildQuiz() {
-        return sample(LETTERS, 12).map((letter) => {
-          const other = sample(
-            LETTERS.filter((l) => l !== letter),
-            1,
-          )[0];
-          return {
-            letter,
-            options: shuffle([letter, other]),
-          };
-        });
-      }
-
-      /* ---------------- state ---------------- */
-      let state = {
-        screen: "intro",
-        qIndex: 0,
-        score: 0,
-        bank: [],
+      /* ---------------- battle questions ----------------
+         Round 1: 2 letters to choose from.  Round 2: 4 letters.
+         Round 3: 4 letters, with look-alike / sound-alike distractors. */
+      const SAME_SOUND = ["ck", "cq", "kq"]; // never put these together - same phonics sound
+      const clash = (a, b) =>
+        SAME_SOUND.some((p) => p.includes(a) && p.includes(b));
+      const SIMILAR = {
+        a: "eo",
+        b: "dp",
+        c: "es",
+        d: "bt",
+        e: "ai",
+        f: "vt",
+        g: "jq",
+        h: "nm",
+        i: "el",
+        j: "gy",
+        k: "gt",
+        l: "it",
+        m: "nw",
+        n: "mh",
+        o: "ua",
+        p: "bq",
+        q: "pg",
+        r: "nw",
+        s: "zc",
+        t: "dk",
+        u: "vo",
+        v: "fu",
+        w: "mv",
+        x: "zs",
+        y: "jg",
+        z: "sx",
       };
+      const nextLetter = U.picker(LETTERS);
+      let currentLetter = null;
+      let helpOpen = false;
 
-      function resetAll() {
-        Review.reset();
-        state = {
-          screen: "intro",
-          qIndex: 0,
-          score: 0,
-          bank: buildQuiz(),
+      function makeListen(count, hard) {
+        return () => {
+          const letter = nextLetter();
+          const ok = (l) => l !== letter && !clash(l, letter);
+          let others = hard
+            ? U.shuffle(SIMILAR[letter].split("").filter(ok))
+            : [];
+          const rest = U.shuffle(
+            LETTERS.filter((l) => ok(l) && !others.includes(l)),
+          );
+          others = others.concat(rest).slice(0, count - 1);
+
+          currentLetter = letter;
+          // play the sound when the question appears (not while the help pop-up is open)
+          setTimeout(() => {
+            if (!helpOpen && currentLetter === letter) playLetter(letter);
+          }, 600);
+
+          return {
+            jp: "おとを きいて、ただしい もじを えらぼう！",
+            topHtml: `<button class="sound-btn" data-letter-sound="${letter}" aria-label="Listen">🔊</button>`,
+            options: U.shuffle([letter, ...others]).map((l) => ({
+              text: l,
+              correct: l === letter,
+              cls: "letter-opt",
+            })),
+            layout: "two",
+          };
         };
       }
 
-      /* ---------------- render ---------------- */
-      const app = document.getElementById("app");
+      /* ---------------- instruction demo (a tiny pretend question) ---------------- */
+      const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-      function render() {
-        if (state.screen === "intro") return renderIntro();
-        if (state.screen === "quiz") return renderQuiz();
-        if (state.screen === "final") return renderFinal();
+      function demoHtml() {
+        return `
+          <div class="demo">
+            <div class="d-hearts">❤️❤️❤️❤️❤️</div>
+            <div class="d-spk">🔊</div>
+            <div class="d-note">♪「ブ」</div>
+            <div class="d-opt l">d</div>
+            <div class="d-opt r">b</div>
+            <div class="d-fb"></div>
+            <div class="d-finger">👆</div>
+          </div>`;
       }
 
-      function renderIntro() {
-        const cards = LETTERS.map(
-          (l) => `
-               <div class="letter-card">
-                  <div class="letter-big">${l}</div>
-                  <button class="speak-btn letter-sound" data-letter="${l}" aria-label="Listen to ${l}">🔊</button>
-                </div>`,
-        ).join("");
+      function stopDemo(box) {
+        if (box) box._token = (box._token || 0) + 1;
+      }
 
-        app.innerHTML = `
-
-                <h2 class="section-title">フォニックスって なに？</h2>
-                <p class="jp">
-                  えいごの もじには、２つの「なまえ」が あります。
-                  ひとつは <span class="en">アルファベットの なまえ</span>
-                  （たとえば <span class="en">b</span> は「ビー」）。
-                  もうひとつは、その もじが ことばの なかで だす
-                  <span class="en">おと（サウンド）</span> です。
-                </p>
-                <p class="jp">
-                  この「もじの おと」の ことを
-                  <span class="en">フォニックス（phonics）</span> と いいます。
-                  たとえば <span class="en">b</span> の フォニックスの おとは
-                  「ブ」で、<span class="en">book（ほん）</span> や
-                  <span class="en">bag（かばん）</span> の さいしょの おとと おなじです。
-                </p>
-                <div class="note-box">
-                  <p class="jp">
-                    💡 フォニックスを おぼえると、はじめて みる えいごの ことばも、
-                    じぶんで よめるように なります。もじの「なまえ」ではなく、
-                    もじの「おと」を きいて おぼえましょう。
-                  </p>
-                </div>
-                <p class="jp">
-                  したの カードを タップすると、それぞれの もじの
-                  フォニックスの おとが きこえるよ！ 🔊
-                </p>
-                <div class="letter-grid">${cards}</div>
-
-                <div class="btn-row">
-                  <button class="btn btn-primary" id="startBtn">クイズを はじめる</button>
-                </div>
-              `;
-
-        document.querySelectorAll(".letter-sound").forEach((btn) => {
-          btn.addEventListener("click", () => playSound(btn.dataset.letter));
-        });
-
-        document.getElementById("startBtn").onclick = () => {
-          state.screen = "quiz";
-          state.qIndex = 0;
-          state.score = 0;
-          render();
+      async function runDemo(box) {
+        if (!box) return;
+        const token = (box._token = (box._token || 0) + 1);
+        const alive = () => token === box._token && box.isConnected;
+        const $ = (s) => box.querySelector(s);
+        const spk = $(".d-spk"),
+          note = $(".d-note"),
+          L = $(".d-opt.l"),
+          R = $(".d-opt.r");
+        const fb = $(".d-fb"),
+          fin = $(".d-finger"),
+          hearts = $(".d-hearts");
+        const POS = { spk: [118, 26], l: [52, 98], r: [176, 98] };
+        const go = (k) =>
+          (fin.style.transform = `translate(${POS[k][0]}px, ${POS[k][1]}px)`);
+        const say = (t, cls) => {
+          fb.textContent = t;
+          fb.className = "d-fb on " + (cls || "");
         };
-      }
-
-      function renderQuiz() {
-        const q = state.bank[state.qIndex];
-
-        app.innerHTML = `
-                <span class="quiz-label">Quiz： Listen and Choose</span>
-                <div class="progress">Question ${state.qIndex + 1} / ${state.bank.length}</div>
-                <p class="question-jp">おとを きいて、ただしい もじを えらぼう。</p>
-                <button class="big-speak-btn" id="playBtn" aria-label="Play sound">🔊</button>
-                <div class="letter-options" id="optionsWrap">
-                  ${q.options
-                    .map(
-                      (opt) =>
-                        `<button class="opt-btn" data-correct="${opt === q.letter}">${opt}</button>`,
-                    )
-                    .join("")}
-                </div>
-                <div class="feedback" id="feedback"></div>
-              `;
-
-        document
-          .getElementById("playBtn")
-          .addEventListener("click", () => playSound(q.letter));
-        // play the sound as soon as the question appears
-        setTimeout(() => playSound(q.letter), 300);
-
-        document.querySelectorAll(".opt-btn").forEach((btn) => {
-          btn.addEventListener("click", () => onAnswer(btn), { once: true });
-        });
-      }
-
-      function onAnswer(btn) {
-        const allBtns = document.querySelectorAll(".opt-btn");
-        const isCorrect = btn.dataset.correct === "true";
-        const feedback = document.getElementById("feedback");
-
-        allBtns.forEach((b) => {
-          b.disabled = true;
-          if (b.dataset.correct === "true") b.classList.add("correct");
-        });
-        if (!isCorrect) btn.classList.add("wrong");
-
-        if (isCorrect) {
-          state.score++;
-          feedback.textContent = "Correct! Great job!";
-          feedback.className = "feedback good";
-        } else {
-          feedback.textContent = "Not quite! Try again next time.";
-          feedback.className = "feedback bad";
+        async function tap() {
+          fin.classList.add("tap");
+          await sleep(180);
+          fin.classList.remove("tap");
+        }
+        async function listen() {
+          go("spk");
+          await sleep(700);
+          await tap();
+          spk.classList.add("on");
+          note.classList.add("on");
+          await sleep(1400);
+          spk.classList.remove("on");
+          note.classList.remove("on");
+        }
+        function reset(all) {
+          [L, R].forEach((o) =>
+            o.classList.remove("wrong", "correct", "tap-me"),
+          );
+          fb.className = "d-fb";
+          fin.style.transition = "none";
+          fin.style.opacity = 0;
+          go("spk");
+          void fin.offsetWidth;
+          fin.style.transition = "";
+          if (all) hearts.textContent = "❤️❤️❤️❤️❤️";
         }
 
-        setTimeout(() => {
-          if (state.qIndex < state.bank.length - 1) {
-            state.qIndex++;
-            render();
-          } else {
-            state.screen = "final";
-            render();
-          }
-        }, 1100);
-      }
+        while (alive()) {
+          // Part A: a wrong answer first
+          reset(true);
+          await sleep(700);
+          if (!alive()) return;
+          fin.style.opacity = 1;
+          await listen();
+          if (!alive()) return;
+          go("l");
+          await sleep(800);
+          await tap();
+          L.classList.add("wrong");
+          R.classList.add("correct", "tap-me");
+          hearts.textContent = "❤️❤️❤️❤️🖤";
+          say("Oh no! みどりの ボタンを タップ！", "bad");
+          await sleep(1900);
+          if (!alive()) return;
+          go("r");
+          await sleep(800);
+          await tap();
+          R.classList.remove("tap-me");
+          fin.style.opacity = 0;
+          say("つぎの もんだいへ！", "bad");
+          await sleep(1600);
+          if (!alive()) return;
 
-      function renderFinal() {
-        const pct = Math.round((state.score / state.bank.length) * 100);
-        let emoji = "🌟";
-        let msg = "とても よく できました！";
-        if (pct < 50) {
-          emoji = "🌱";
-          msg = "もういちど れんしゅうしよう。だんだん じょうずに なるよ！";
-        } else if (pct < 80) {
-          emoji = "🌿";
-          msg =
-            "よく がんばりました！つぎは もっと たかい てんすうを めざそう。";
+          // Part B: the right answer
+          reset(false);
+          await sleep(600);
+          if (!alive()) return;
+          fin.style.opacity = 1;
+          await listen();
+          if (!alive()) return;
+          go("r");
+          await sleep(800);
+          await tap();
+          R.classList.add("correct");
+          say("Great! 💥 POW!", "good");
+          fin.style.opacity = 0;
+          await sleep(2400);
         }
-        app.innerHTML = `
-                <div class="result-emoji">${emoji}</div>
-                <div class="result-score">${state.score} / ${state.bank.length} てん（${pct}％）</div>
-                <p class="result-msg jp">${msg}</p>
-                ${Review.html()}
-                <div class="btn-row">
-                  <button class="btn btn-primary" id="retryBtn">もういちど やる</button>
-                </div>
-              `;
-
-        document.getElementById("retryBtn").onclick = () => {
-          resetAll();
-          render();
-        };
       }
 
-      /* ---------------- init ---------------- */
-      resetAll();
-      render();
+      /* ---------------- the how-to-play text ---------------- */
+      const STUDY_STEPS = `
+        <ol class="steps">
+          <li><b class="num">1</b><span>下の <span class="en">もじカード</span>を タップ！ その もじの 音が <ruby>聞<rt>き</rt></ruby>こえるよ。</span></li>
+          <li><b class="num">2</b><span>タップした カードには <b>⭐</b> が つくよ。</span></li>
+          <li><b class="num">3</b><span><span class="en">26</span>まい ぜんぶ タップすると、<b>⚔️ バトル</b>の ボタンが おせるように なるよ！</span></li>
+        </ol>`;
+
+      const BATTLE_STEPS = `
+        <ol class="steps">
+          <li><b class="num">1</b><span><b>🔊</b> を おして、音を <ruby>聞<rt>き</rt></ruby>こう。 なんかいでも おして いいよ。</span></li>
+          <li><b class="num">2</b><span>その 音の もじを えらんで タップ！</span></li>
+          <li><b class="num">3</b><span><b class="good">⭕ あたり</b> → モンスターを こうげき！ <span class="en">HP</span>（モンスターの ちから）が へるよ。</span></li>
+          <li><b class="num">4</b><span><b class="bad">❌ まちがい</b> → ハート <b>❤️</b> が 1つ へるよ。 <b class="good">みどりの ボタン</b>が こたえ。 それを タップして つぎへ！</span></li>
+          <li><b class="num">5</b><span><span class="en">HP</span>が 0に なったら <span class="en">ROUND CLEAR!</span> 3つの ラウンドを クリアしたら しょうり！</span></li>
+          <li><b class="num">6</b><span>ハートが ぜんぶ なくなったら、おなじ ラウンドを もういちど。 だいじょうぶ！</span></li>
+        </ol>
+        <div class="tip">
+          💡 ラウンドが すすむと、えらぶ もじが ふえて むずかしく なるよ。<br>
+          💡 <b>耳</b>を すまして、音を よく <ruby>聞<rt>き</rt></ruby>いてね。 もじの「なまえ」ではなく、「おと」だよ！
+        </div>`;
+
+      function openHelp() {
+        const card = document.getElementById("helpCard");
+        card.innerHTML = `
+          <h2>バトルの あそびかた ⚔️</h2>
+          ${demoHtml()}
+          ${BATTLE_STEPS}
+          <div class="btn-row"><button class="btn btn-primary" id="helpClose">わかった！</button></div>`;
+        helpOpen = true;
+        if (curAudio) curAudio.pause();
+        document.getElementById("helpOverlay").classList.add("show");
+        runDemo(card.querySelector(".demo"));
+        document.getElementById("helpClose").onclick = closeHelp;
+      }
+      function closeHelp() {
+        stopDemo(document.querySelector("#helpCard .demo"));
+        document.getElementById("helpOverlay").classList.remove("show");
+        helpOpen = false;
+        // if a battle question is on screen, play its sound now
+        if (currentLetter && document.querySelector("[data-letter-sound]")) {
+          setTimeout(() => playLetter(currentLetter), 250);
+        }
+      }
+      document.getElementById("helpFab").addEventListener("click", openHelp);
+
+      /* ---------------- start the unit ---------------- */
+      const letterCards = LETTERS.map(
+        (l) => `
+          <div class="letter-card" data-gem="l:${l}" data-letter="${l}">
+            <span class="star">⭐</span>
+            <div class="letter-big">${l}</div>
+            <div class="letter-snd">🔊</div>
+          </div>`,
+      ).join("");
+
+      let battleHelpShown = false;
+
+      Battle.start({
+        study: {
+          heading: "もじの おとを おぼえよう",
+          topicHtml: '<span class="en">phonics（フォニックス）</span>の 音',
+          introHtml: `
+            <p class="jp">
+              えいごの もじには、２つの「なまえ」が あります。
+              ひとつは <span class="en">アルファベットの なまえ</span>
+              （たとえば <span class="en">b</span> は「ビー」）。
+              もうひとつは、その もじが ことばの なかで だす
+              <span class="en">音（サウンド）</span> です。
+            </p>
+            <p class="jp">
+              この「もじの 音」の ことを
+              <span class="en">フォニックス（phonics）</span> と いいます。
+              たとえば <span class="en">b</span> の フォニックスの 音は
+              「ブ」で、<span class="en">book（ほん）</span> や
+              <span class="en">bag（かばん）</span> の さいしょの 音と おなじです。
+            </p>
+            <div class="note-box">
+              <p class="jp">
+                💡 フォニックスを おぼえると、はじめて みる えいごの ことばも、
+                じぶんで よめるように なります。もじの「なまえ」ではなく、
+                もじの「音」を <ruby>聞<rt>き</rt></ruby>いて おぼえましょう。
+              </p>
+            </div>
+
+            <div class="howto">
+              <div class="howto-title">📖 あそびかた</div>
+              <p class="jp" style="margin-bottom:6px;">
+                この ページは ２つの ぶぶんで できています。<br>
+                <b>① べんきょう</b> → <b>② モンスターと バトル</b>
+              </p>
+
+              <h3 class="part-title">① べんきょう</h3>
+              ${STUDY_STEPS}
+              <div class="practice">
+                <div class="hint">👇 まず ためして みよう！</div>
+                <div class="letter-card practice-card" data-letter="b">
+                  <div class="letter-big">b</div>
+                  <div class="letter-snd">🔊</div>
+                </div>
+              </div>
+
+              <h3 class="part-title">② バトル</h3>
+              <p class="jp" style="margin-bottom:6px;">
+                下の ようすを みてね。 まちがえた ときと、あっていた ときの
+                ２つが でるよ。
+              </p>
+              ${demoHtml()}
+              ${BATTLE_STEPS}
+            </div>
+
+            <h2 class="section-title">もじの カード</h2>`,
+          gemHtml: `<div class="letter-grid">${letterCards}</div>`,
+          onMount(root) {
+            // play the recorded sound when a letter card is tapped
+            root
+              .querySelectorAll(".letter-card")
+              .forEach((c) =>
+                c.addEventListener("click", () => playLetter(c.dataset.letter)),
+              );
+
+            // animated demo inside the instructions
+            runDemo(root.querySelector(".demo"));
+
+            // first time the student presses Battle: show the "how to fight" pop-up
+            const battleBtn = document.getElementById("battleBtn");
+            battleBtn.addEventListener("click", () => {
+              if (battleBtn.disabled || battleHelpShown) return;
+              battleHelpShown = true;
+              openHelp();
+            });
+          },
+        },
+        rounds: [["listen2"], ["listen4"], ["listen4hard"]],
+        generators: {
+          listen2: makeListen(2, false),
+          listen4: makeListen(4, false),
+          listen4hard: makeListen(4, true),
+        },
+        patterns: [],
+      });
     </script>
   </body>
 </html>
