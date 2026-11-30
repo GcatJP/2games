@@ -262,7 +262,7 @@
         font-family:
           "Chalkboard SE", "Comic Sans MS", "Segoe Print", sans-serif;
         font-weight: bold;
-        font-size: clamp(13px, 5vw, 38px);
+        font-size: clamp(10px, 3vw, 25px);
         -webkit-text-stroke: 1px var(--ocean-deep);
       }
       .chip.drag {
@@ -399,14 +399,20 @@
     </div>
     <script>
       const PAIRS = [
-        { img: "../images/cat9.png", word: "cat" },
-        { img: "../images/dog.png", word: "dog" },
-        { img: "../images/fish.png", word: "fish" },
-        { img: "../images/turtle.png", word: "turtle" },
-        { img: "../images/hamster.png", word: "hamster" },
-        { img: "../images/bird.png", word: "bird" },
-        { img: "../images/rabbit.png", word: "rabbit" },
-        { img: "../images/bug.png", word: "bug" },
+        { img: "../images/start.png", word: "Let's start." },
+        {
+          img: "../images/book-please.png",
+          word: "Can I have your book, please.",
+        },
+        { img: "../images/goodbye.png", word: "It's goodbye time." },
+        {
+          img: "../images/toilet.png",
+          word: "Can I go to the bathroom, please",
+        },
+        { img: "../images/finished.png", word: "I've finished." },
+        { img: "../images/page.png", word: "What page?" },
+        { img: "../images/forgot.png", word: "I forgot my book." },
+        { img: "../images/put-away.png", word: "Put away your things, please" },
       ];
 
       /* audio */
