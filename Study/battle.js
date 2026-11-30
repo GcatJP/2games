@@ -13,7 +13,7 @@ const Battle = (() => {
     hitsPerRound: 8,
     requireAllTaps: true, // study page: tap every card before Battle unlocks
     optionCount: 4, // answer choices per question
-    bossName: "ジャングル モンスター",
+       bossNames: ["Jungle Monster", "Tree Monster", "Tiger Monster", "Godzilla Monster"],
     rounds: [
       ["vocab"],
       ["sentence", "sentence", "truefalse"],
@@ -74,6 +74,9 @@ const Battle = (() => {
 
   function monSrc(n) {
     return `${cfg.imgPath}${cfg.monsterPrefix}${n}.png`;
+  }
+    function bossNameOf(n) {
+    return (cfg.bossNames || [])[n - 1] || cfg.bossName || "";
   }
   function monImgTag(n, id) {
     return `<img ${id ? `id="${id}"` : ""} src="${monSrc(n)}" alt="monster" onerror="this.outerHTML='<div style=&quot;font-size:7rem&quot;>👾</div>'" />`;
@@ -593,7 +596,7 @@ const Battle = (() => {
       <div class="arena" id="arena">
         <span class="deco" style="top:50px;left:6px">🌴</span>
         <span class="deco" style="top:50px;right:6px">🌴</span>
-        <div class="boss-name">👹 ${cfg.bossName}</div>
+               <div class="boss-name" id="bossName">👹 ${bossNameOf(state.round + 1)}</div>
         <div class="hp-wrap">
           <span class="hp-label">HP</span>
           <div class="hp-bar" style="--seg:${100 / cfg.hitsPerRound}%"><div class="hp-fill" id="hpFill"></div></div>
@@ -887,6 +890,8 @@ const Battle = (() => {
   function swapMonster(n) {
     const act = document.getElementById("monAct");
     act.innerHTML = monImgTag(n, "monImg");
+    const bn = document.getElementById("bossName");
+    if (bn) bn.textContent = "👹 " + bossNameOf(n);
     restartAnim(act, "popin");
   }
 
