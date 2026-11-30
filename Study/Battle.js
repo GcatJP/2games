@@ -8,8 +8,7 @@ const Battle = (() => {
   /* ---------------- defaults (override any of these in a unit) ---------------- */
   const DEFAULTS = {
     imgPath: "../images/", // where the pictures live
-       monsterPrefix: "1mon", // fallback only if monsterSets is empty
-    monsterSets: ["1mon", "2mon", "3mon", "4mon"], // one is picked at random each game; files: <set>1.png ... <set>4.png
+    monsterPrefix: "1mon", // monster files: <prefix>1.png ... <prefix>4.png
     hearts: 5,
     hitsPerRound: 8,
     requireAllTaps: true, // study page: tap every card before Battle unlocks
@@ -25,8 +24,8 @@ const Battle = (() => {
     patterns: [],
   };
 
-  const HERO_A = "sh1"; // Kevin
-  const HERO_B = "kh1"; // Sami
+  const HERO_A = "kh1"; // Kevin
+  const HERO_B = "sh1"; // Sami
   const HIT_WORDS = ["POW!", "BAM!", "WHAM!", "ZAP!", "BOOM!", "SMASH!"];
   const PRAISE = ["Great!", "Awesome!", "Super!", "Nice hit!", "Fantastic!", "Wow!"];
   const MUSIC_BPM = [140, 150, 162];
@@ -359,9 +358,6 @@ const Battle = (() => {
   function resetAll() {
     Review.reset();
     studied = new Set();
-    if (cfg.monsterSets && cfg.monsterSets.length) {
-      cfg.monsterPrefix = pick(cfg.monsterSets);
-    }
     state = {
       screen: "story",
       round: 0,
@@ -429,11 +425,14 @@ const Battle = (() => {
     const cards = st.cards || [];
     const rows = st.rows || [];
 
+    const gemIds = new Set();
     const cardHtml = cards
       .map((item) => {
+        const gid = "c:" + idOf(item);
+        gemIds.add(gid);
         const say = st.cardSay ? st.cardSay(item) : item.say ?? labelOf(item);
         return `
-          <div class="vocab-card" data-gem="${esc("c:" + idOf(item))}" data-say="${esc(say)}">
+          <div class="vocab-card" data-gem="${esc(gid)}" data-say="${esc(say)}">
             <span class="star">⭐</span>
             <div class="icon-box">${renderItem(item)}</div>
             <div class="label"><div class="en-word">${labelOf(item)}</div></div>
@@ -443,9 +442,11 @@ const Battle = (() => {
 
     const rowHtml = rows
       .map((r, i) => {
+        const gid = "r:" + i;
+        gemIds.add(gid);
         const say = r.say ?? r.en.replace(/→/g, ". ").replace(/\//g, ". ");
         return `
-          <div class="review-row" data-gem="r:${i}" data-say="${esc(say)}">
+          <div class="review-row" data-gem="${gid}" data-say="${esc(say)}">
             <span class="star">⭐</span>
             <span class="review-unit">${r.unit || ""}</span>
             <span class="review-en">${r.en}</span>
@@ -453,6 +454,7 @@ const Battle = (() => {
       })
       .join("");
 
+    const total = gemIds.size;
     const pat = st.pattern;
     const patHtml = pat
       ? `
@@ -464,9 +466,6 @@ const Battle = (() => {
             .join("")}
         </div>`
       : "";
-
-    /* the page: anything with data-gem is a gem to collect, anything with data-say just talks */
-    const hasCollectables = cards.length || rows.length || (st.gemHtml || "").includes("data-gem");
 
     app.innerHTML = `
       <h2 class="section-title">${st.heading || "まほうの ジェムを あつめよう！"}</h2>
@@ -480,20 +479,16 @@ const Battle = (() => {
       ${st.introHtml || ""}
       ${st.beforeHtml || ""}
 
-      ${
-        hasCollectables
-          ? `<p class="jp">
+      <p class="jp">
         ${rows.length && !cards.length ? "ぎょうを" : "カードを"} タップして、おとを きこう。<br>
         ぜんぶ タップすると バトルが はじまるよ！
       </p>
-      <div class="gem-counter" id="gemCounter"></div>
-      <div class="gem-bar"><div id="gemFill"></div></div>`
-          : ""
-      }
 
-      ${cards.length ? `<div class="vocab-grid ${st.cardsClass || ""}">${cardHtml}</div>` : ""}
+      <div class="gem-counter" id="gemCounter"></div>
+      <div class="gem-bar"><div id="gemFill"></div></div>
+
+      ${cards.length ? `<div class="vocab-grid">${cardHtml}</div>` : ""}
       ${rows.length ? `<div class="review-list">${rowHtml}</div>` : ""}
-      ${st.gemHtml || ""}
       ${st.afterHtml || ""}
       ${patHtml}
 
@@ -503,17 +498,11 @@ const Battle = (() => {
     `;
 
     const battleBtn = document.getElementById("battleBtn");
-    const gemEls = [...app.querySelectorAll("[data-gem]")];
-    const gemIds = new Set(gemEls.map((e) => e.dataset.gem));
-    const total = gemIds.size;
 
     function updateGems() {
       const n = [...studied].filter((id) => gemIds.has(id)).length;
-      const counter = document.getElementById("gemCounter");
-      if (counter) {
-        counter.textContent = `💎 ${n} / ${total}`;
-        document.getElementById("gemFill").style.width = total ? `${(n / total) * 100}%` : "100%";
-      }
+      document.getElementById("gemCounter").textContent = `💎 ${n} / ${total}`;
+      document.getElementById("gemFill").style.width = total ? `${(n / total) * 100}%` : "100%";
       const ready = !cfg.requireAllTaps || n >= total;
       battleBtn.disabled = !ready;
       battleBtn.classList.toggle("btn-big", ready);
@@ -523,11 +512,11 @@ const Battle = (() => {
     }
     updateGems();
 
-    gemEls.forEach((el) => {
+    app.querySelectorAll("[data-gem]").forEach((el) => {
       const gid = el.dataset.gem;
       if (studied.has(gid)) el.classList.add("got");
       el.addEventListener("click", () => {
-        speakText(el.dataset.say || "");
+        speakText(el.dataset.say);
         if (!studied.has(gid)) {
           studied.add(gid);
           el.classList.add("got");
@@ -537,25 +526,18 @@ const Battle = (() => {
       });
     });
 
-    /* tap-to-hear things that are not gems (plural rows, word tiles, time lists ...) */
-    app.querySelectorAll("[data-say]:not([data-gem])").forEach((el) => {
-      el.style.cursor = "pointer";
-      el.addEventListener("click", () => speakText(el.dataset.say));
-    });
-
-    /* every pattern box reads its lines aloud; the main "magic spell" box also sparkles once */
-    app.querySelectorAll(".pattern-box").forEach((box) => {
-      box.style.cursor = "pointer";
-      if (box.id === "patternBox" && studied.has("__spell")) box.classList.add("got");
-      box.addEventListener("click", () => {
-        speakPattern(box);
-        if (box.id === "patternBox" && !studied.has("__spell")) {
+    const patternBox = document.getElementById("patternBox");
+    if (patternBox) {
+      if (studied.has("__spell")) patternBox.classList.add("got");
+      patternBox.addEventListener("click", () => {
+        speakPattern(patternBox);
+        if (!studied.has("__spell")) {
           studied.add("__spell");
-          box.classList.add("got");
+          patternBox.classList.add("got");
           playGemSound();
         }
       });
-    });
+    }
 
     if (st.onMount) st.onMount(app);
 
@@ -640,173 +622,111 @@ const Battle = (() => {
     }
   }
 
-  /* ---- question generation ----
-     Every question is turned into a "descriptor" object, then drawn by renderQuestion().
-     Built-in types (vocab, sentence, truefalse, yesno, listen, word2pic) are made from
-     cfg.patterns. A unit can also add its own types with cfg.generators = { name: () => descriptor }.
-     Descriptor fields (all optional except options + answer):
-       icon      html for the picture box        multi   true = several pictures in the box
-       jp / jpHtml   small Japanese/English instruction line   spaced  extra gap under it
-       en        big English line (with a 🔊 button)   enSpeak   what 🔊 reads   enClass  e.g. "phrase-q"
-       bigSpeak  text for a big 🔊 button instead of the English line
-       topHtml   any extra html above the options
-       options   array of strings, or {text|html, correct, cls}      answer   the correct string
-       layout    "auto" | "two" | "single"          autoSpeak   text to read aloud when the question appears */
+  /* ---- question generation ---- */
   function allowedTypes(p) {
     if (p.types) return p.types;
     const t = ["vocab", "word2pic", "listen"];
     if (p.sentence) t.push("sentence", "truefalse");
-    if (p.ask) t.push("yesno");
     return t;
   }
 
-  function pickOthers(p, item, ctx, n) {
-    if (p.distractors) return p.distractors(item, ctx).filter((x) => idOf(x) !== idOf(item)).slice(0, n);
-    return sample(p.items.filter((x) => idOf(x) !== idOf(item)), n);
-  }
-
   function makeQuestion() {
-    const name = pick(cfg.rounds[state.round]);
+    const pattern = pick(cfg.patterns);
+    const avail = allowedTypes(pattern);
+    let types = cfg.rounds[state.round].filter((t) => avail.includes(t));
+    if (!types.length) types = avail;
+    const type = pick(types);
 
-    /* a unit's own question type */
-    if (cfg.generators && cfg.generators[name]) return cfg.generators[name]();
-
-    /* built-in type: choose a pattern that can make it */
-    const inRound = (p) => !p.rounds || p.rounds.includes(state.round);
-    let pool = cfg.patterns.filter((p) => inRound(p) && allowedTypes(p).includes(name));
-    let type = name;
-    if (!pool.length) {
-      pool = cfg.patterns.filter(inRound);
-      if (!pool.length) pool = cfg.patterns;
-      type = allowedTypes(pick(pool))[0];
-    }
-    const p = pick(pool);
-    const ctx = p.makeCtx ? p.makeCtx() : {};
-
-    const cand = p.items.filter((x) => idOf(x) !== state.lastId);
-    const item = pick(cand.length ? cand : p.items);
+    const pool = pattern.items.filter((x) => idOf(x) !== state.lastId);
+    const item = pick(pool.length ? pool : pattern.items);
     state.lastId = idOf(item);
 
-    const count = Math.min(p.optionCount || cfg.optionCount, p.items.length);
-    const options = shuffle([item, ...pickOthers(p, item, ctx, count - 1)]);
-    const prompt = p.prompt || "";
+    const count = Math.min(pattern.optionCount || cfg.optionCount, pattern.items.length);
+    const others = sample(pattern.items.filter((x) => idOf(x) !== idOf(item)), count - 1);
+    const options = shuffle([item, ...others]);
 
-    if (type === "vocab") {
-      return {
-        icon: iconOf(p, item),
-        jp: "ただしい ことばを えらぼう！",
-        en: prompt,
-        options: options.map(labelOf),
-        answer: labelOf(item),
-      };
-    }
-    if (type === "sentence") {
-      return {
-        icon: iconOf(p, item),
-        jp: "ただしい こたえを えらぼう！",
-        spaced: !prompt,
-        en: prompt,
-        options: options.map((o) => p.sentence(o, ctx)),
-        answer: p.sentence(item, ctx),
-      };
-    }
+    const q = { type, pattern, item, options };
     if (type === "truefalse") {
       const isTrue = Math.random() < 0.5;
-      const other = pick(p.items.filter((x) => idOf(x) !== idOf(item)));
-      const stmt = p.sentence(isTrue ? item : other, ctx);
-      return {
-        icon: iconOf(p, item),
-        jp: "この ぶんは ただしい？",
-        en: stmt,
-        enClass: "phrase-q",
-        options: ["Yes", "No"],
-        answer: isTrue ? "Yes" : "No",
-        layout: "two",
-      };
+      q.answerIsYes = isTrue;
+      q.statementItem = isTrue
+        ? item
+        : pick(pattern.items.filter((x) => idOf(x) !== idOf(item)));
     }
-    if (type === "yesno") {
-      const isTrue = Math.random() < 0.5;
-      const others = pickOthers(p, item, ctx, 1);
-      const asked = isTrue || !others.length ? item : others[0];
-      const yes = p.yes || "Yes, it is.";
-      const no = p.no || "No, it isn't.";
-      return {
-        icon: iconOf(p, item),
-        jp: "しつもんに こたえよう！",
-        en: p.ask(asked, ctx),
-        enClass: "phrase-q",
-        options: [yes, no],
-        answer: isTrue ? yes : no,
-        layout: "two",
-      };
-    }
-    if (type === "listen") {
-      return {
-        jp: "きいて、えらぼう！",
-        bigSpeak: sayOf(p, item),
-        en: "Listen! Tap the right picture.",
-        enSmall: true,
-        options: options.map((o) => ({
-          html: `${iconOf(p, o)}<span class="sr">${esc(labelOf(o))}</span>`,
-          correct: idOf(o) === idOf(item),
-          cls: "pic",
-        })),
-        layout: "two",
-        autoSpeak: sayOf(p, item),
-      };
-    }
-    /* word2pic: read the word, pick the picture */
-    return {
-      jp: "ことばを よんで、えを えらぼう！",
-      topHtml: `<p class="word-big">${esc(labelOf(item))}
-        <button class="speak-btn" style="display:inline-flex;vertical-align:middle;" data-say="${esc(sayOf(p, item))}" aria-label="Listen">🔊</button></p>`,
-      options: options.map((o) => ({
-        html: `${iconOf(p, o)}<span class="sr">${esc(labelOf(o))}</span>`,
-        correct: idOf(o) === idOf(item),
-        cls: "pic",
-      })),
-      layout: "two",
-      autoSpeak: sayOf(p, item),
-    };
+    return q;
   }
 
-  function renderQuestion(d) {
-    const parts = [];
-    if (d.icon) parts.push(`<div class="quiz-icon${d.multi ? " multi" : ""}">${d.icon}</div>`);
-    if (d.jp || d.jpHtml)
-      parts.push(`<p class="question-jp${d.spaced ? " spaced" : ""}">${d.jpHtml ?? esc(d.jp)}</p>`);
-    if (d.topHtml) parts.push(d.topHtml);
-    if (d.bigSpeak)
-      parts.push(`<button class="speak-btn big" data-say="${esc(d.bigSpeak)}" aria-label="Listen">🔊</button>`);
-    if (d.en) {
-      const say = d.enSpeak ?? d.en;
-      const style = d.enSmall ? ' style="font-size:1.1rem;margin-bottom:12px;"' : "";
-      const btn = d.enSmall
-        ? ""
-        : `<button class="speak-btn" data-say="${esc(say)}" aria-label="Listen">🔊</button>`;
-      parts.push(`<p class="question-en ${d.enClass || ""}"${style}>${esc(d.en)} ${btn}</p>`);
-    }
-    const opts = d.options.map((o) => (typeof o === "string" ? { text: o, correct: o === d.answer } : o));
-    let cls = "options";
-    if (d.layout === "single") cls += " single";
-    else if (d.layout !== "two") {
-      const longest = Math.max(...opts.map((o) => (o.html ? o.html.replace(/<[^>]*>/g, "") : o.text).length));
-      cls += longest > 16 ? " single" : " words";
-    }
-    const btns = opts
+  function textOptions(q, textFn) {
+    const texts = q.options.map(textFn);
+    const cls = Math.max(...texts.map((t) => t.length)) > 16 ? "options single" : "options words";
+    const btns = q.options
       .map(
-        (o) =>
-          `<button class="opt-btn ${o.cls || ""}" data-correct="${!!o.correct}">${o.html ?? esc(o.text)}</button>`,
+        (o, i) =>
+          `<button class="opt-btn" data-correct="${idOf(o) === idOf(q.item)}">${esc(texts[i])}</button>`,
       )
       .join("");
-    parts.push(`<div class="${cls}">${btns}</div>`);
-    return parts.join("\n");
+    return `<div class="${cls}">${btns}</div>`;
+  }
+
+  function picOptions(q) {
+    const btns = q.options
+      .map(
+        (o) =>
+          `<button class="opt-btn pic" data-correct="${idOf(o) === idOf(q.item)}">${iconOf(q.pattern, o)}<span class="sr">${esc(labelOf(o))}</span></button>`,
+      )
+      .join("");
+    return `<div class="options">${btns}</div>`;
   }
 
   function nextQuestion() {
-    const d = makeQuestion();
+    const q = makeQuestion();
+    const p = q.pattern;
     const panel = document.getElementById("qPanel");
-    panel.innerHTML = renderQuestion(d) + `<div class="feedback" id="feedback"></div>`;
+    const prompt = p.prompt
+      ? `<p class="question-en">${esc(p.prompt)}
+           <button class="speak-btn" data-say="${esc(p.prompt)}" aria-label="Listen">🔊</button></p>`
+      : "";
+    let html = "";
+
+    if (q.type === "vocab") {
+      html = `
+        <div class="quiz-icon">${iconOf(p, q.item)}</div>
+        <p class="question-jp">ただしい ことばを えらぼう！</p>
+        ${prompt}
+        ${textOptions(q, (o) => labelOf(o))}`;
+    } else if (q.type === "sentence") {
+      html = `
+        <div class="quiz-icon">${iconOf(p, q.item)}</div>
+        <p class="question-jp ${p.prompt ? "" : "spaced"}">ただしい こたえを えらぼう！</p>
+        ${prompt}
+        ${textOptions(q, (o) => p.sentence(o))}`;
+    } else if (q.type === "truefalse") {
+      const stmt = p.sentence(q.statementItem);
+      html = `
+        <div class="quiz-icon">${iconOf(p, q.item)}</div>
+        <p class="question-jp">この ぶんは ただしい？</p>
+        <p class="question-en phrase-q">${esc(stmt)}
+          <button class="speak-btn" data-say="${esc(stmt)}" aria-label="Listen">🔊</button></p>
+        <div class="options">
+          <button class="opt-btn" data-correct="${q.answerIsYes === true}">Yes</button>
+          <button class="opt-btn" data-correct="${q.answerIsYes === false}">No</button>
+        </div>`;
+    } else if (q.type === "listen") {
+      html = `
+        <p class="question-jp">きいて、えらぼう！</p>
+        <button class="speak-btn big" data-say="${esc(sayOf(p, q.item))}" aria-label="Listen">🔊</button>
+        <p class="question-en" style="font-size:1.1rem;margin-bottom:12px;">Listen! Tap the right picture.</p>
+        ${picOptions(q)}`;
+    } else {
+      /* word2pic: read the word, pick the picture */
+      html = `
+        <p class="question-jp">ことばを よんで、えを えらぼう！</p>
+        <p class="word-big">${esc(labelOf(q.item))}
+          <button class="speak-btn" style="display:inline-flex;vertical-align:middle;" data-say="${esc(sayOf(p, q.item))}" aria-label="Listen">🔊</button></p>
+        ${picOptions(q)}`;
+    }
+
+    panel.innerHTML = html + `<div class="feedback" id="feedback"></div>`;
 
     panel.querySelectorAll(".opt-btn").forEach((b) => {
       b.onclick = () => onAnswer(b);
@@ -814,7 +734,7 @@ const Battle = (() => {
     panel.querySelectorAll(".speak-btn").forEach((b) => {
       b.onclick = () => speakText(b.dataset.say);
     });
-    if (d.autoSpeak) setTimeout(() => speakText(d.autoSpeak), 250);
+    if (q.type === "listen" || q.type === "word2pic") setTimeout(() => speakText(sayOf(p, q.item)), 250);
   }
 
   function onAnswer(btn) {
@@ -1021,25 +941,5 @@ const Battle = (() => {
     render();
   }
 
-  /* helpers a unit page can use inside its own question generators */
-  const util = {
-    shuffle,
-    sample,
-    pick,
-    esc,
-    renderItem,
-    picker: (list, key = (x) => x) => {
-      let last = null;
-      return () => {
-        let it;
-        do it = pick(list);
-        while (list.length > 1 && key(it) === last);
-        last = key(it);
-        return it;
-      };
-    },
-    img: (key) => `<img src="${cfg.imgPath}${key}.png" alt="${esc(key)}" onerror="this.style.visibility='hidden'" />`,
-  };
-
-  return { start, util };
+  return { start };
 })();
