@@ -8,12 +8,20 @@ const Battle = (() => {
   /* ---------------- defaults (override any of these in a unit) ---------------- */
   const DEFAULTS = {
     imgPath: "../images/", // where the pictures live
-    monsterPrefix: "1mon", // monster files: <prefix>1.png ... <prefix>4.png
+   
     hearts: 5,
     hitsPerRound: 8,
     requireAllTaps: true, // study page: tap every card before Battle unlocks
     optionCount: 4, // answer choices per question
-       bossNames: ["Jungle Monster", "Tree Monster", "Tiger Monster", "Godzilla Monster"],
+           monsterPrefix: "1mon", // fallback only if monsterSets is empty
+    monsterSets: ["1mon", "2mon", "3mon", "4mon"], // one is picked at random each game; files: <set>1.png ... <set>4.png
+    bossName: "Monster",
+    bossNames: {
+      "1mon": ["Jungle Monster"],
+      "2mon": ["Tree Monster"],
+      "3mon": ["Tiger Monster"],
+      "4mon": ["Godzilla Monster"],
+    },
     rounds: [
       ["vocab"],
       ["sentence", "sentence", "truefalse"],
@@ -75,8 +83,10 @@ const Battle = (() => {
   function monSrc(n) {
     return `${cfg.imgPath}${cfg.monsterPrefix}${n}.png`;
   }
-    function bossNameOf(n) {
-    return (cfg.bossNames || [])[n - 1] || cfg.bossName || "";
+     function bossNameOf(n) {
+    const names = cfg.bossNames;
+    const list = Array.isArray(names) ? names : (names || {})[cfg.monsterPrefix] || [];
+    return list[n - 1] ?? list[0] ?? cfg.bossName ?? "";
   }
   function monImgTag(n, id) {
     return `<img ${id ? `id="${id}"` : ""} src="${monSrc(n)}" alt="monster" onerror="this.outerHTML='<div style=&quot;font-size:7rem&quot;>👾</div>'" />`;
@@ -361,6 +371,9 @@ const Battle = (() => {
   function resetAll() {
     Review.reset();
     studied = new Set();
+    if (cfg.monsterSets && cfg.monsterSets.length) {
+      cfg.monsterPrefix = pick(cfg.monsterSets);
+    }
     state = {
       screen: "story",
       round: 0,
@@ -712,7 +725,7 @@ const Battle = (() => {
       const stmt = p.sentence(isTrue ? item : other, ctx);
       return {
         icon: iconOf(p, item),
-        jp: "この ぶんは ただしい？",
+              jp: "Is this right?",
         en: stmt,
         enClass: "phrase-q",
         options: ["Yes", "No"],
@@ -728,7 +741,7 @@ const Battle = (() => {
       const no = p.no || "No, it isn't.";
       return {
         icon: iconOf(p, item),
-        jp: "しつもんに こたえよう！",
+               jp: "Answer the question!",
         en: p.ask(asked, ctx),
         enClass: "phrase-q",
         options: [yes, no],
@@ -738,7 +751,7 @@ const Battle = (() => {
     }
     if (type === "listen") {
       return {
-        jp: "きいて、えらぼう！",
+                jp: "Listen and choose!",
         bigSpeak: sayOf(p, item),
         en: "Listen! Tap the right picture.",
         enSmall: true,
@@ -753,7 +766,7 @@ const Battle = (() => {
     }
     /* word2pic: read the word, pick the picture */
     return {
-      jp: "ことばを よんで、えを えらぼう！",
+            jp: "Read the word. Pick the picture!",
       topHtml: `<p class="word-big">${esc(labelOf(item))}
         <button class="speak-btn" style="display:inline-flex;vertical-align:middle;" data-say="${esc(sayOf(p, item))}" aria-label="Listen">🔊</button></p>`,
       options: options.map((o) => ({
@@ -852,7 +865,7 @@ const Battle = (() => {
         feedback.className = "feedback bad";
         setTimeout(showGameOver, 1200);
       } else {
-        feedback.textContent = "Oh no! みどりの ボタンを タップ！";
+                feedback.textContent = "Oh no! Tap the green button!";
         feedback.className = "feedback bad";
         correctBtn.disabled = false;
         correctBtn.classList.add("tap-me");
@@ -904,13 +917,13 @@ const Battle = (() => {
       panel.innerHTML = `
         <div class="result-panel">
           <div class="big">ROUND ${state.round + 1} CLEAR! ⭐</div>
-          <p class="jp center-text" style="margin-bottom:8px;">
-            モンスターが よろよろ している…！<br>
-            でも まだ たおれて いないよ。つぎも がんばろう！
+           <p class="jp center-text" style="margin-bottom:8px;">
+            The monster is getting weak!<br>
+            One more round. You can do it!
           </p>
           <div class="btn-row" style="margin-top:6px;">
             <button class="btn btn-primary btn-big" id="nextRoundBtn">
-              Round ${state.round + 2}！<small>つぎの ラウンドへ</small>
+                            Round ${state.round + 2}!<small>Let's go!</small>
             </button>
           </div>
         </div>`;
@@ -923,9 +936,9 @@ const Battle = (() => {
       panel.innerHTML = `
         <div class="result-panel">
           <div class="big">YOU WIN! 🎉</div>
-          <p class="jp center-text" style="margin-bottom:8px;">モンスターを たおした！やったね！</p>
+                    <p class="jp center-text" style="margin-bottom:8px;">You beat the monster! Great job!</p>
           <div class="btn-row" style="margin-top:6px;">
-            <button class="btn btn-primary btn-big" id="winBtn">Next<small>つぎへ</small></button>
+                        <button class="btn btn-primary btn-big" id="winBtn">Next</button>
           </div>
         </div>`;
       document.getElementById("winBtn").onclick = () => {
@@ -942,12 +955,12 @@ const Battle = (() => {
     panel.innerHTML = `
       <div class="result-panel">
         <div class="big">Oh no! 😵</div>
-        <p class="jp center-text" style="margin-bottom:8px;">
-          ハートが なくなっちゃった…<br>
-          だいじょうぶ！ もういちど ちょうせん しよう！
+               <p class="jp center-text" style="margin-bottom:8px;">
+          No more hearts!<br>
+          Don't worry. Try again!
         </p>
         <div class="btn-row" style="margin-top:6px;">
-          <button class="btn btn-primary btn-big" id="retryRoundBtn">Try Again!<small>もういちど</small></button>
+          <button class="btn btn-primary btn-big" id="retryRoundBtn">Try Again!</button>
         </div>
       </div>`;
     document.getElementById("retryRoundBtn").onclick = () => startRound(state.round);
