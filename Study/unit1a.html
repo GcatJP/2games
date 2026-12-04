@@ -352,13 +352,13 @@
       const LETTERS = "abcdefghijklmnopqrstuvwxyz".split("");
 
       /* ---------------- sound ---------------- */
-      let curAudio = null;
+      const letterAudio = new Audio();
       function playLetter(letter) {
         const url = `${AUDIO_PATH}${letter}.m4a`;
-        if (curAudio) curAudio.pause();
-        curAudio = new Audio(url);
-        curAudio.play().catch((err) => {
-          alert("Audio problem: " + url + " / " + err.message); // temporary, delete after testing
+        letterAudio.src = url; // changing src cancels any earlier sound
+        letterAudio.play().catch((err) => {
+          if (err.name === "AbortError") return; // interrupted by another tap or the gem sound
+          alert("Audio problem: " + url + " / " + err.message); // temporary
         });
       }
 
@@ -576,7 +576,7 @@
           ${BATTLE_STEPS}
           <div class="btn-row"><button class="btn btn-primary" id="helpClose">わかった！</button></div>`;
         helpOpen = true;
-        if (curAudio) curAudio.pause();
+        letterAudio.pause();
         document.getElementById("helpOverlay").classList.add("show");
         runDemo(card.querySelector(".demo"));
         document.getElementById("helpClose").onclick = closeHelp;
