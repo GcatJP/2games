@@ -101,8 +101,8 @@ const Battle = (() => {
     el.classList.add(cls);
   }
 
-  function speakText(text) {
-    if (!("speechSynthesis" in window)) return;
+ function speakText(text) {
+  if (!text || !("speechSynthesis" in window)) return;
     window.speechSynthesis.cancel();
     const utter = new SpeechSynthesisUtterance(text);
     utter.lang = "en-US";
