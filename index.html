@@ -179,23 +179,23 @@
 
         .grid {
           display: grid;
-          grid-template-columns: repeat(3, 1fr);
-          grid-template-rows: 1fr;
+          grid-template-columns: repeat(2, 1fr);
+          grid-template-rows: repeat(2, auto);
           gap: clamp(10px, 3vw, 30px);
-          width: min(90vw, 1000px);
+          width: min(80vw, 800px);
         }
 
         .btn {
-          font-size: clamp(1rem, 5vw, 3.6rem);
-          height: clamp(90px, 45vh, 240px);
-          flex-direction: column;
+          font-size: clamp(1rem, 4vw, 3rem);
+          height: clamp(70px, 28vh, 170px);
+          flex-direction: row;
           justify-content: center;
-          gap: 0.2em;
+          gap: 0.4em;
           padding: 0.4em 0.6em;
         }
 
         .btn-icon {
-          height: 65%;
+          height: 70%;
         }
       }
 
@@ -228,8 +228,8 @@
         }
 
         .btn {
-          height: clamp(55px, 34vh, 140px) !important;
-          font-size: clamp(0.85rem, 4.5vw, 2.6rem) !important;
+          height: clamp(40px, 26vh, 110px) !important;
+          font-size: clamp(0.85rem, 4vw, 2.2rem) !important;
         }
       }
 
@@ -430,6 +430,14 @@
         >
           <span class="btn-text">Study</span>
           <img class="btn-icon" src="./images/v2.png" alt="" />
+        </a>
+        <a
+          class="btn"
+          href="./quiz/index.html"
+          style="background-color: #1c9406"
+        >
+          <span class="btn-text">Quiz</span>
+          <img class="btn-icon" src="./images/quiz.png" alt="" />
         </a>
         <a
           class="btn btn-bg"
