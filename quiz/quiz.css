@@ -1092,3 +1092,158 @@ h1.page-title {
   text-align: center;
   animation: pop 0.4s ease;
 }
+/* ============================================================
+   PHONE PORTRAIT  (paste at the very END of quiz.css)
+   ============================================================ */
+@media (orientation: portrait) and (max-width: 600px) {
+  body { padding: 56px 8px 10px; }
+  body::before { height: 50px; background-size: 120px 50px; }
+  h1.page-title { font-size: 1.1rem; padding: 2px 18px; margin: 4px 0 10px; }
+  .back-btn { font-size: 0.95rem; padding: 6px 12px; top: 8px; left: 8px; border-radius: 14px; }
+  #app {
+    padding: 10px 10px 14px;
+    border-radius: 16px;
+    box-shadow: 0 0 0 3px var(--wood), 0 0 0 6px var(--wood-dark), 0 8px 16px rgba(0,0,0,.3);
+  }
+  .screen { overflow-y: auto; overflow-x: hidden; }
+  .hud, .heroes, .prompt, .sign { flex-shrink: 0; }
+  .bottom { flex: 1 0 auto; }
+
+  /* progress bar */
+  .hud { font-size: 1rem; gap: 10px; margin-bottom: 8px; }
+  .bar { height: 16px; border-width: 3px; }
+
+  /* Sami + Kevin small on top, prompt card full width underneath */
+  .heroes { flex-wrap: wrap; gap: 6px 28px; margin-bottom: 10px; }
+  .heroes > .hero { order: 1; height: clamp(50px, 9dvh, 80px); max-width: 30%; }
+  .heroes > .mid { order: 2; flex: 1 0 100%; max-width: none; }
+  .dnd .hero { height: clamp(44px, 8dvh, 64px); }
+
+  /* prompt card */
+  .prompt { padding: 10px 12px; gap: 8px 12px; }
+  .prompt-word { font-size: clamp(2rem, 10vw, 3rem); }
+  .prompt-cap { font-size: 1.1rem; }
+  .round-btn { width: 52px; height: 52px; font-size: 1.4rem; }
+  .blob { height: 80px; }
+  .blob.big { height: 110px; }
+  .tick { width: 40px; height: 40px; font-size: 1.4rem; border-width: 3px; }
+
+  /* Round 1 boxes: 3 per row */
+  .gem-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; min-height: 240px; }
+  .face.back .tick { font-size: 1.2rem; }
+
+  /* jumbles (words and letters) */
+  .jumble { gap: 20px; }
+  .slots, .pool { gap: 8px; }
+  .slot { min-width: 44px; height: 52px; font-size: 1.3rem; border-width: 3px; border-radius: 12px; }
+  .tile { height: 52px; font-size: 1.3rem; padding: 0 14px; border-radius: 14px; }
+  .letters .slot { min-width: 40px; padding: 0; }
+  .letters .tile { width: 52px; padding: 0; }
+
+  /* answer buttons: one per row */
+  .pills { grid-template-columns: 1fr; max-width: 420px; gap: 12px; }
+  .pill { font-size: 1.4rem; padding: 14px 10px; border-radius: 16px; }
+
+  /* title / intro screens */
+  .sign { padding: 14px; }
+  .sign-title { font-size: 1.8rem; }
+  .sign-en { font-size: 1.2rem; }
+  .sign-jp { font-size: 1rem; }
+  .wood.big { font-size: 1.6rem; padding: 12px 40px; border-radius: 16px; }
+  .btn-row { margin-top: 18px; }
+
+  /* results */
+  .big-title { font-size: 2.2rem; }
+  .score { font-size: 4.5rem; }
+  .score-label { font-size: 1rem; }
+  .stars { font-size: 2.6rem; }
+  .result-msg { font-size: 1.3rem; }
+  .results .wood { font-size: 1.2rem; padding: 10px 28px; }
+
+  /* drag and drop: 4 per row */
+  .dnd { --pill: clamp(56px, 17vw, 84px); }
+  .dnd .prompt { padding: 6px 12px; }
+  .dnd-board { flex: 0 0 auto; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 8px; align-items: start; }
+  .dnd-q { height: clamp(70px, 13dvh, 110px); border-width: 3px; }
+  .dnd-word { font-size: 1.5rem; }
+  .dnd-pill.is-text { font-size: 1.6rem; }
+  .dnd-tray { gap: 10px; padding-top: 14px; }
+  .dnd-card .tick { width: 28px; height: 28px; font-size: 1rem; }
+
+  /* name round */
+  .prompt-word.q { font-size: 1.6rem; }
+  .name-lead { font-size: 1.6rem; }
+  .name-input { width: 80vw; font-size: 1.6rem; border-width: 4px; }
+  .name-final { font-size: 2rem; }
+}
+
+/* ============================================================
+   PHONE LANDSCAPE  (short screens)  (paste after the block above)
+   ============================================================ */
+@media (orientation: landscape) and (max-height: 520px) {
+  body { padding: 4px 8px 6px; }
+  body::before { height: 34px; background-size: 100px 34px; }
+  h1.page-title { font-size: 1rem; padding: 0 22px; margin: 2px 0 8px; border-width: 3px; }
+  .back-btn { font-size: 0.8rem; padding: 3px 10px; top: 6px; left: 8px; border-radius: 12px; }
+  #app {
+    padding: 6px 10px 8px;
+    border-radius: 14px;
+    box-shadow: 0 0 0 3px var(--wood), 0 0 0 6px var(--wood-dark), 0 6px 12px rgba(0,0,0,.3);
+  }
+
+  .hud { font-size: 0.9rem; margin-bottom: 4px; gap: 10px; }
+  .bar { height: 12px; border-width: 3px; }
+
+  .heroes { gap: 8px; margin-bottom: 4px; }
+  .hero, .dnd .hero { height: clamp(44px, 18dvh, 80px); }
+
+  .prompt { padding: 4px 12px; gap: 4px 12px; border-width: 3px; }
+  .prompt-word { font-size: clamp(1.6rem, 9dvh, 2.6rem); }
+  .prompt-cap { font-size: 0.95rem; }
+  .round-btn { width: 40px; height: 40px; font-size: 1.1rem; }
+  .blob { height: 44px; }
+  .blob.big { height: 64px; }
+  .tick { width: 32px; height: 32px; font-size: 1.1rem; border-width: 3px; }
+
+  .gem-grid { gap: 6px; }
+
+  .jumble { gap: 12px; }
+  .slots, .pool { gap: 8px; }
+  .slot { min-width: 48px; height: 42px; font-size: 1.3rem; border-width: 3px; border-radius: 12px; }
+  .tile { height: 42px; font-size: 1.3rem; padding: 0 14px; border-radius: 12px; }
+  .letters .slot { min-width: 40px; padding: 0; }
+  .letters .tile { width: 46px; padding: 0; }
+
+  .pills { gap: 12px; margin: 0 auto; }
+  .pill { font-size: 1.3rem; padding: 8px 10px; border-radius: 14px; }
+
+  .sign { padding: 8px 14px; }
+  .sign-title { font-size: 1.6rem; }
+  .sign-en { font-size: 1.1rem; }
+  .sign-jp { font-size: 0.9rem; }
+  .wood.big { font-size: 1.3rem; padding: 8px 36px; border-radius: 14px; }
+  .btn-row { margin-top: 10px; }
+
+  .big-title { font-size: 1.8rem; margin: 0; }
+  .score { font-size: 3rem; }
+  .score-label { font-size: 0.9rem; }
+  .stars { font-size: 1.8rem; margin: 0; }
+  .result-msg { font-size: 1.1rem; }
+  .results .wood { font-size: 1rem; padding: 6px 24px; }
+
+  .dnd { --pill: clamp(40px, 13dvh, 56px); }
+  .dnd .prompt { padding: 2px 12px; }
+  .dnd-card { gap: 4px; }
+  .dnd-q { height: clamp(50px, 14dvh, 80px); border-width: 3px; }
+  .dnd-word { font-size: 1.4rem; }
+  .dnd-pill.is-text { font-size: 1.4rem; }
+  .dnd-tray { padding: 4px 0 0; gap: 8px; }
+  .dnd-card .tick { width: 24px; height: 24px; font-size: 0.9rem; }
+
+  .prompt-word.q { font-size: 1.4rem; }
+  .bottom.top { padding-top: 6px; }
+  .name-wrap { gap: 10px; }
+  .name-lead { font-size: 1.5rem; }
+  .name-input { font-size: 1.5rem; padding: 4px 12px; border-width: 4px; }
+  .name-final { font-size: 2rem; }
+}
